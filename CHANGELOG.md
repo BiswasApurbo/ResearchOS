@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.1.0 (2026-07-30)
+
+
+### Features
+
+* initial ResearchOS platform release ([fc488a4](https://github.com/BiswasApurbo/ResearchOS/commit/fc488a46bfd808ae3e735ac56a8fb23022fe662a))
+
 ## [v0.1.0] - 2026-07-31
 
 ### Added
