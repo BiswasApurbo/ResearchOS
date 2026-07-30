@@ -1,0 +1,1911 @@
+BLE001 Do not catch blind exception: `Exception`
+  --> citation_engine/src/researchos/citation_engine/pipeline/orchestrator.py:24:16
+   |
+22 |                 if context.Errors:
+23 |                     break
+24 |         except Exception as e:
+   |                ^^^^^^^^^
+25 |             context.Errors.append(f"Pipeline crashed during {stage_name}: {e!s}")
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> citation_engine/src/researchos/citation_engine/pipeline/stages.py:18:16
+   |
+16 |             else:
+17 |                 context.Errors.append(f"Metadata CSV not found at {context.MetadataCSVPath}")
+18 |         except Exception as e:
+   |                ^^^^^^^^^
+19 |             context.Errors.append(f"Failed to load metadata: {e!s}")
+20 |         return context
+   |
+
+PERF102 When using only the values of a dict use the `values()` method
+  --> citation_engine/src/researchos/citation_engine/pipeline/stages.py:60:27
+   |
+58 |     def run(self, context: CitationContext) -> CitationContext:
+59 |         keys_seen = set()
+60 |         for key, paper in context.ResolvedPapers.items():
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+61 |             authors = paper.get("NormalizedAuthors", "Unknown").split(" and ")
+62 |             first_author = authors[0].split(",")[0].replace(" ", "") if authors else "Unknown"
+   |
+help: Replace `.items()` with `.values()`
+
+PERF102 When using only the values of a dict use the `values()` method
+  --> citation_engine/src/researchos/citation_engine/pipeline/stages.py:80:27
+   |
+78 | class CitationFormattingStage(CitationPipelineStage):
+79 |     def run(self, context: CitationContext) -> CitationContext:
+80 |         for key, paper in context.ResolvedPapers.items():
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+81 |             # Build FormattedCitation object
+82 |             cit = FormattedCitation(
+   |
+help: Replace `.items()` with `.values()`
+
+BLE001 Do not catch blind exception: `Exception`
+  --> connector_layer/src/researchos/connector_layer/adapters/arxiv_adapter.py:21:28
+   |
+19 |                     try:
+20 |                         records.append(self._normalize(entry, ns, fetch_timestamp))
+21 |                     except Exception as e:
+   |                            ^^^^^^^^^
+22 |                         logger.warning(f"Failed to normalize arXiv entry: {e}")
+23 |             except ET.ParseError as e:
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> connector_layer/src/researchos/connector_layer/adapters/crossref_adapter.py:17:20
+   |
+15 |             try:
+16 |                 records.append(self._normalize(work, fetch_timestamp))
+17 |             except Exception as e:
+   |                    ^^^^^^^^^
+18 |                 logger.warning(f"Failed to normalize Crossref record: {e}")
+19 |         return records
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> connector_layer/src/researchos/connector_layer/adapters/openalex_adapter.py:18:20
+   |
+16 |                 record = self._normalize(work, fetch_timestamp)
+17 |                 records.append(record)
+18 |             except Exception as e:
+   |                    ^^^^^^^^^
+19 |                 logger.warning(f"Failed to normalize OpenAlex record: {e}")
+20 |         return records
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> connector_layer/src/researchos/connector_layer/adapters/semanticscholar_adapter.py:17:20
+   |
+15 |             try:
+16 |                 records.append(self._normalize(work, fetch_timestamp))
+17 |             except Exception as e:
+   |                    ^^^^^^^^^
+18 |                 logger.warning(f"Failed to normalize SemanticScholar record: {e}")
+19 |         return records
+   |
+
+F841 Local variable `raw_records` is assigned to but never used
+  --> connector_layer/src/researchos/connector_layer/connectors/arxiv.py:34:19
+   |
+32 |         start = 0
+33 |         
+34 |         while len(raw_records := raw_xml_pages) * 100 < context.max_results_per_source:
+   |                   ^^^^^^^^^^^
+35 |             params["start"] = start
+   |
+help: Remove assignment to unused variable `raw_records`
+
+BLE001 Do not catch blind exception: `Exception`
+  --> connector_layer/src/researchos/connector_layer/connectors/arxiv.py:62:20
+   |
+60 |                     else:
+61 |                         response.raise_for_status()
+62 |             except Exception:
+   |                    ^^^^^^^^^
+63 |                 await asyncio.sleep(2 ** attempt)
+64 |         raise APIUnavailableError(f"arXiv failed after {retries} retries.")
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> connector_layer/src/researchos/connector_layer/connectors/crossref.py:69:20
+   |
+67 |                     else:
+68 |                         response.raise_for_status()
+69 |             except Exception:
+   |                    ^^^^^^^^^
+70 |                 await asyncio.sleep(2 ** attempt)
+71 |         raise APIUnavailableError(f"Crossref failed after {retries} retries.")
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> connector_layer/src/researchos/connector_layer/connectors/openalex.py:68:32
+   |
+66 |                         try:
+67 |                             return await response.json()
+68 |                         except Exception as e:
+   |                                ^^^^^^^^^
+69 |                             raise MalformedResponseError(f"Failed to parse OpenAlex JSON: {e}")
+70 |                     elif response.status == 429:
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> connector_layer/src/researchos/connector_layer/connectors/semanticscholar.py:72:20
+   |
+70 |                     else:
+71 |                         response.raise_for_status()
+72 |             except Exception:
+   |                    ^^^^^^^^^
+73 |                 await asyncio.sleep(2 ** attempt)
+74 |         raise APIUnavailableError(f"Semantic Scholar failed after {retries} retries.")
+   |
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> connector_layer/src/researchos/connector_layer/orchestrator.py:59:24
+   |
+57 |         new_records: list[UnifiedPaperRecord] = []
+58 |         
+59 |         timestamp = f"{datetime.utcnow().isoformat()}Z"
+   |                        ^^^^^^^^^^^^^^^^^
+60 |         
+61 |         # 1. Fetch & Adapt
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+BLE001 Do not catch blind exception: `Exception`
+  --> connector_layer/src/researchos/connector_layer/processors/dashboard.py:45:16
+   |
+43 |             with open(filepath, "w", encoding="utf-8") as f:
+44 |                 json.dump(metrics, f, indent=2)
+45 |         except Exception as e:
+   |                ^^^^^^^^^
+46 |             print(f"Failed to write dashboard metrics: {e}")
+   |
+
+RUF012 Mutable default value for class attribute
+  --> connector_layer/src/researchos/connector_layer/writers/csv_writer.py:11:15
+   |
+10 |   class CSVWriter:
+11 |       HEADERS = [
+   |  _______________^
+12 | |         "GlobalID", "DOI", "Title", "Authors", "Year", "Venue", "Publisher",
+13 | |         "DatabaseSource", "URL", "PDFStatus", "Language", "Keywords", 
+14 | |         "CitationCount", "Abstract", "ResearchDomain", "ReviewRelevanceScore",
+15 | |         "ScreeningStatus", "DuplicateStatus", "Notes",
+16 | |         "Provenance_OpenAlexId", "Provenance_S2Id", "Provenance_ArxivId",
+17 | |         "Provenance_Connector", "Provenance_Timestamp", "Provenance_APIVersion",
+18 | |         "Provenance_PayloadHash"
+19 | |     ]
+   | |_____^
+20 |
+21 |       def read_historical_df(self, filepath: str) -> pd.DataFrame:
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+BLE001 Do not catch blind exception: `Exception`
+  --> connector_layer/src/researchos/connector_layer/writers/csv_writer.py:31:16
+   |
+29 |             logger.info(f"Loaded {len(df)} historical records from {filepath}")
+30 |             return df
+31 |         except Exception as e:
+   |                ^^^^^^^^^
+32 |             logger.error(f"Failed to read historical CSV: {e}")
+33 |             return pd.DataFrame(columns=self.HEADERS)
+   |
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> connector_layer/src/researchos/connector_layer/writers/manifest_writer.py:18:29
+   |
+16 |         manifest_data = {
+17 |             "session_id": session_id,
+18 |             "timestamp": f"{datetime.utcnow().isoformat()}Z",
+   |                             ^^^^^^^^^^^^^^^^^
+19 |             "query": context.query,
+20 |             "execution_time_seconds": round(metrics.get("execution_time", 0), 2),
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+BLE001 Do not catch blind exception: `Exception`
+  --> connector_layer/src/researchos/connector_layer/writers/manifest_writer.py:31:16
+   |
+29 |             with open(filepath, "w", encoding="utf-8") as f:
+30 |                 yaml.dump(manifest_data, f, sort_keys=False, default_flow_style=False)
+31 |         except Exception as e:
+   |                ^^^^^^^^^
+32 |             print(f"Failed to write manifest: {e}")
+   |
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> contradiction_engine/src/researchos/contradiction_engine/contradiction/models.py:25:52
+   |
+23 |     RightClaim: str
+24 |     Confidence: float = 1.0
+25 |     Timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+26 |
+27 | class AgreementRecord(BaseModel):
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> contradiction_engine/src/researchos/contradiction_engine/contradiction/models.py:36:52
+   |
+34 |     RightClaim: str
+35 |     Confidence: float = 1.0
+36 |     Timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+37 |
+38 | class ConflictCluster(BaseModel):
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+PIE810 Call `startswith` once with a `tuple`
+  --> contradiction_engine/src/researchos/contradiction_engine/pipeline/stages.py:29:52
+   |
+27 |                 for d in raw_ev:
+28 |                     for k, v in d.items():
+29 |                         if isinstance(v, str) and (v.startswith('{') or v.startswith('[')):
+   |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+30 |                             try:
+31 |                                 d[k] = json.loads(v)
+   |
+help: Merge into a single `startswith` call
+
+E722 Do not use bare `except`
+  --> contradiction_engine/src/researchos/contradiction_engine/pipeline/stages.py:53:21
+   |
+51 |                     try:
+52 |                         d["EvidenceIDs"] = json.loads(d["EvidenceIDs"])
+53 |                     except:
+   |                     ^^^^^^
+54 |                         pass
+   |
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+  --> contradiction_engine/src/researchos/contradiction_engine/pipeline/stages.py:53:21
+   |
+51 |                       try:
+52 |                           d["EvidenceIDs"] = json.loads(d["EvidenceIDs"])
+53 | /                     except:
+54 | |                         pass
+   | |____________________________^
+55 |                           
+56 |           return context
+   |
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> contradiction_engine/src/researchos/contradiction_engine/storage/manager.py:47:26
+   |
+45 |         manifest_path = output_dir / "ContradictionManifest.csv"
+46 |         manifest_data = {
+47 |             "Timestamp": datetime.utcnow().isoformat() + "Z",
+   |                          ^^^^^^^^^^^^^^^^^
+48 |             "ContradictionCount": len(contradictions),
+49 |             "AgreementCount": len(agreements),
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+  --> contradiction_engine/tests/audit_dependencies.py:23:29
+   |
+21 |                                       if "contradiction" in alias.name:
+22 |                                           imports += 1
+23 | /                             elif isinstance(node, ast.ImportFrom):
+24 | |                                 if node.module and "contradiction" in node.module:
+   | |__________________________________________________________________________________^
+25 |                                       imports += 1
+26 |                       except Exception:
+   |
+help: Combine `if` statements using `and`
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+  --> contradiction_engine/tests/audit_dependencies.py:26:21
+   |
+24 |                                   if node.module and "contradiction" in node.module:
+25 |                                       imports += 1
+26 | /                     except Exception:
+27 | |                         pass
+   | |____________________________^
+28 |       return imports
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> contradiction_engine/tests/audit_dependencies.py:26:28
+   |
+24 |                                 if node.module and "contradiction" in node.module:
+25 |                                     imports += 1
+26 |                     except Exception:
+   |                            ^^^^^^^^^
+27 |                         pass
+28 |     return imports
+   |
+
+PLR1722 Use `sys.exit()` instead of `exit`
+  --> contradiction_engine/tests/audit_dependencies.py:51:9
+   |
+49 |     if sum(deps.values()) > 0:
+50 |         print("FAIL: Architecture isolation broken. Upstream engine depends on contradiction_engine.")
+51 |         exit(1)
+   |         ^^^^
+52 |     else:
+53 |         print("PASS: Architecture isolation confirmed.")
+   |
+help: Replace `exit` with `sys.exit()`
+
+BLE001 Do not catch blind exception: `Exception`
+  --> core/src/researchos/core/core/metrics.py:20:20
+   |
+18 |                 result = func(*args, **kwargs)
+19 |                 status = "SUCCESS"
+20 |             except Exception as e:
+   |                    ^^^^^^^^^
+21 |                 result = {"error": str(e)}
+22 |                 status = "FAILED"
+   |
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> entity_engine/src/researchos/entity_engine/objects/canonical_entity.py:12:52
+   |
+10 |     PDF_ID: str = Field(..., description="Global SHA256 of the source PDF")
+11 |     ParserVersion: int
+12 |     CreatedAt: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+13 |     Metadata: dict[str, Any] = Field(default_factory=dict)
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+BLE001 Do not catch blind exception: `Exception`
+  --> entity_engine/src/researchos/entity_engine/pipeline/orchestrator.py:19:20
+   |
+17 |                 if context.Errors:
+18 |                     break
+19 |             except Exception as e:
+   |                    ^^^^^^^^^
+20 |                 error_msg = f"Stage {stage.__class__.__name__} crashed: {e!s}\n{traceback.format_exc()}"
+21 |                 context.Errors.append(error_msg)
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> entity_engine/src/researchos/entity_engine/pipeline/stages.py:41:32
+   |
+39 |                         try:
+40 |                             d["Metadata"] = json.loads(d["Metadata"])
+41 |                         except Exception:
+   |                                ^^^^^^^^^
+42 |                             d["Metadata"] = {}
+43 |                     evidence.append(d)
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> entity_engine/src/researchos/entity_engine/pipeline/stages.py:44:20
+   |
+42 |                             d["Metadata"] = {}
+43 |                     evidence.append(d)
+44 |             except Exception as e:
+   |                    ^^^^^^^^^
+45 |                 context.Errors.append(f"Failed to load Evidence for {pdf_id}: {e!s}")
+   |
+
+UP007 Use `X | Y` for type annotations
+  --> entity_engine/src/researchos/entity_engine/storage/manager.py:18:16
+   |
+16 | from researchos.entity_engine.objects.review_queue import EntityReviewRecord
+17 |
+18 | EntityObject = Union[CanonicalEntity, AliasLedgerRecord, EntityReviewRecord]
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+19 |
+20 | class EntityStorageManager:
+   |
+help: Convert to `X | Y`
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> entity_engine/src/researchos/entity_engine/storage/manager.py:66:29
+   |
+64 |                 ArtifactType=obj_type,
+65 |                 EngineVersion=self.engine_version,
+66 |                 CreatedTime=datetime.utcnow().isoformat() + "Z",
+   |                             ^^^^^^^^^^^^^^^^^
+67 |                 Checksum=file_hash,
+68 |                 StorageLocation=str(target_path),
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> entity_engine/src/researchos/entity_engine/storage/manager.py:79:23
+   |
+77 |             TotalAliases=len(grouped.get("AliasLedger", [])),
+78 |             TotalReviewQueue=len(grouped.get("EntityReviewQueue", [])),
+79 |             Timestamp=datetime.utcnow().isoformat() + "Z",
+   |                       ^^^^^^^^^^^^^^^^^
+80 |             Status="SUCCESS"
+81 |         )
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+PIE810 Call `startswith` once with a `tuple`
+  --> entity_engine/tests/audit_dependencies.py:9:16
+   |
+ 7 |     with open(filepath, 'r') as f:
+ 8 |         for line in f:
+ 9 |             if line.startswith('import ') or line.startswith('from '):
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+10 |                 imports.append(line.strip())
+11 |     return imports
+   |
+help: Merge into a single `startswith` call
+
+F401 `.context.ExtractionContext` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py:1:22
+  |
+1 | from .context import ExtractionContext
+  |                      ^^^^^^^^^^^^^^^^^
+2 | from .interfaces import ExtractionStage
+3 | from .orchestrator import PipelineOrchestrator
+  |
+help: Use an explicit re-export: `ExtractionContext as ExtractionContext`
+
+F401 `.interfaces.ExtractionStage` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py:2:25
+  |
+1 | from .context import ExtractionContext
+2 | from .interfaces import ExtractionStage
+  |                         ^^^^^^^^^^^^^^^
+3 | from .orchestrator import PipelineOrchestrator
+4 | from .stages import (
+  |
+help: Use an explicit re-export: `ExtractionStage as ExtractionStage`
+
+F401 `.orchestrator.PipelineOrchestrator` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py:3:27
+  |
+1 | from .context import ExtractionContext
+2 | from .interfaces import ExtractionStage
+3 | from .orchestrator import PipelineOrchestrator
+  |                           ^^^^^^^^^^^^^^^^^^^^
+4 | from .stages import (
+5 |     ConfidenceScorerStage,
+  |
+help: Use an explicit re-export: `PipelineOrchestrator as PipelineOrchestrator`
+
+F401 `.stages.ConfidenceScorerStage` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py:5:5
+  |
+3 | from .orchestrator import PipelineOrchestrator
+4 | from .stages import (
+5 |     ConfidenceScorerStage,
+  |     ^^^^^^^^^^^^^^^^^^^^^
+6 |     EvidenceBuilderStage,
+7 |     EvidenceCandidateGeneratorStage,
+  |
+help: Use an explicit re-export: `ConfidenceScorerStage as ConfidenceScorerStage`
+
+F401 `.stages.EvidenceBuilderStage` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py:6:5
+  |
+4 | from .stages import (
+5 |     ConfidenceScorerStage,
+6 |     EvidenceBuilderStage,
+  |     ^^^^^^^^^^^^^^^^^^^^
+7 |     EvidenceCandidateGeneratorStage,
+8 |     EvidenceClassifierStage,
+  |
+help: Use an explicit re-export: `EvidenceBuilderStage as EvidenceBuilderStage`
+
+F401 `.stages.EvidenceCandidateGeneratorStage` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py:7:5
+  |
+5 |     ConfidenceScorerStage,
+6 |     EvidenceBuilderStage,
+7 |     EvidenceCandidateGeneratorStage,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+8 |     EvidenceClassifierStage,
+9 |     NormalizerStage,
+  |
+help: Use an explicit re-export: `EvidenceCandidateGeneratorStage as EvidenceCandidateGeneratorStage`
+
+F401 `.stages.EvidenceClassifierStage` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py:8:5
+   |
+ 6 |     EvidenceBuilderStage,
+ 7 |     EvidenceCandidateGeneratorStage,
+ 8 |     EvidenceClassifierStage,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+ 9 |     NormalizerStage,
+10 |     ObjectLoaderStage,
+   |
+help: Use an explicit re-export: `EvidenceClassifierStage as EvidenceClassifierStage`
+
+F401 `.stages.NormalizerStage` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py:9:5
+   |
+ 7 |     EvidenceCandidateGeneratorStage,
+ 8 |     EvidenceClassifierStage,
+ 9 |     NormalizerStage,
+   |     ^^^^^^^^^^^^^^^
+10 |     ObjectLoaderStage,
+11 |     SectionResolverStage,
+   |
+help: Use an explicit re-export: `NormalizerStage as NormalizerStage`
+
+F401 `.stages.ObjectLoaderStage` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py:10:5
+   |
+ 8 |     EvidenceClassifierStage,
+ 9 |     NormalizerStage,
+10 |     ObjectLoaderStage,
+   |     ^^^^^^^^^^^^^^^^^
+11 |     SectionResolverStage,
+12 |     ValidatorStage,
+   |
+help: Use an explicit re-export: `ObjectLoaderStage as ObjectLoaderStage`
+
+F401 `.stages.SectionResolverStage` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py:11:5
+   |
+ 9 |     NormalizerStage,
+10 |     ObjectLoaderStage,
+11 |     SectionResolverStage,
+   |     ^^^^^^^^^^^^^^^^^^^^
+12 |     ValidatorStage,
+13 | )
+   |
+help: Use an explicit re-export: `SectionResolverStage as SectionResolverStage`
+
+F401 `.stages.ValidatorStage` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py:12:5
+   |
+10 |     ObjectLoaderStage,
+11 |     SectionResolverStage,
+12 |     ValidatorStage,
+   |     ^^^^^^^^^^^^^^
+13 | )
+   |
+help: Use an explicit re-export: `ValidatorStage as ValidatorStage`
+
+E722 Do not use bare `except`
+  --> evidence_engine/src/researchos/evidence_engine/pipeline/stages.py:44:29
+   |
+42 | …                     try:
+43 | …                         kwargs["Metadata"] = json.loads(kwargs["Metadata"])
+44 | …                     except:
+   |                       ^^^^^^
+45 | …                         kwargs["Metadata"] = {}
+   |
+
+E722 Do not use bare `except`
+  --> evidence_engine/src/researchos/evidence_engine/pipeline/stages.py:50:29
+   |
+48 | …                     try:
+49 | …                         kwargs["BoundingBox"] = json.loads(kwargs["BoundingBox"])
+50 | …                     except:
+   |                       ^^^^^^
+51 | …                         kwargs["BoundingBox"] = None
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> evidence_engine/src/researchos/evidence_engine/pipeline/stages.py:72:16
+   |
+70 |             context.ParsedObjects = grouped
+71 |             # print(f"DEBUG: Loaded {len(grouped.get(ObjectType.SENTENCE.value, []))} sentences.")
+72 |         except Exception as e:
+   |                ^^^^^^^^^
+73 |             context.Errors.append(f"Stage {self.stage_name} crashed: {e}")
+74 |         return context
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> evidence_engine/src/researchos/evidence_engine/pipeline/stages.py:107:16
+    |
+106 |             context.Metrics["resolved_sentences"] = resolved_sentences
+107 |         except Exception as e:
+    |                ^^^^^^^^^
+108 |             context.Errors.append(f"Stage {self.stage_name} crashed: {e}")
+109 |         return context
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> evidence_engine/src/researchos/evidence_engine/pipeline/stages.py:139:16
+    |
+138 |             context.ExtractedCandidates = candidates
+139 |         except Exception as e:
+    |                ^^^^^^^^^
+140 |             context.Errors.append(f"Stage {self.stage_name} crashed: {e}")
+141 |         return context
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> evidence_engine/src/researchos/evidence_engine/pipeline/stages.py:185:16
+    |
+184 |             context.Metrics["classified_candidates"] = classified
+185 |         except Exception as e:
+    |                ^^^^^^^^^
+186 |             context.Errors.append(f"Stage {self.stage_name} crashed: {e}")
+187 |         return context
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> evidence_engine/src/researchos/evidence_engine/pipeline/stages.py:200:16
+    |
+198 |                 text = re.sub(r'\s+', ' ', text).strip()
+199 |                 candidate.Metadata["NormalizedValue"] = text
+200 |         except Exception as e:
+    |                ^^^^^^^^^
+201 |             context.Errors.append(f"Stage {self.stage_name} crashed: {e}")
+202 |         return context
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> evidence_engine/src/researchos/evidence_engine/pipeline/stages.py:217:16
+    |
+215 |                     score = 0.95
+216 |                 candidate.Metadata["Confidence"] = score
+217 |         except Exception as e:
+    |                ^^^^^^^^^
+218 |             context.Errors.append(f"Stage {self.stage_name} crashed: {e}")
+219 |         return context
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> evidence_engine/src/researchos/evidence_engine/pipeline/stages.py:261:16
+    |
+260 |             context.ExtractedEvidence = evidence_list
+261 |         except Exception as e:
+    |                ^^^^^^^^^
+262 |             context.Errors.append(f"Stage {self.stage_name} crashed: {e}")
+263 |         return context
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> evidence_engine/src/researchos/evidence_engine/pipeline/stages.py:299:16
+    |
+298 |             context.ExtractedEvidence = valid_evidence
+299 |         except Exception as e:
+    |                ^^^^^^^^^
+300 |             context.Errors.append(f"Stage {self.stage_name} crashed: {e}")
+301 |         return context
+    |
+
+RUF059 Unpacked variable `ev2` is never used
+   --> evidence_engine/tests/test_pipeline.py:101:10
+    |
+ 99 |     assert len(ctx.ExtractedEvidence) == 2
+100 |     
+101 |     ev1, ev2 = ctx.ExtractedEvidence
+    |          ^^^
+102 |     assert ev1.SectionName == "Methodology"
+103 |     assert ev1.Confidence > 0.8
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> gap_engine/src/researchos/gap_engine/gap/models.py:24:52
+   |
+22 |     ProvenanceList: list[Provenance]
+23 |     Confidence: float = 1.0
+24 |     Timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+25 |
+26 | class GapRecord(BaseModel):
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> gap_engine/src/researchos/gap_engine/gap/models.py:34:52
+   |
+32 |     ProvenanceList: list[Provenance]
+33 |     Confidence: float = 1.0
+34 |     Timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+35 |
+36 | class OpportunityRecord(BaseModel):
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> gap_engine/src/researchos/gap_engine/gap/models.py:43:52
+   |
+41 |     ProvenanceList: list[Provenance]
+42 |     Confidence: float = 1.0
+43 |     Timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+44 |
+45 | class FutureWorkRecord(BaseModel):
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> gap_engine/src/researchos/gap_engine/gap/models.py:51:52
+   |
+49 |     ProvenanceList: list[Provenance]
+50 |     Confidence: float = 1.0
+51 |     Timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+E722 Do not use bare `except`
+  --> gap_engine/src/researchos/gap_engine/pipeline/stages.py:44:21
+   |
+42 |                     try:
+43 |                         d["EvidenceIDs"] = json.loads(d["EvidenceIDs"])
+44 |                     except:
+   |                     ^^^^^^
+45 |                         pass
+   |
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+  --> gap_engine/src/researchos/gap_engine/pipeline/stages.py:44:21
+   |
+42 |                       try:
+43 |                           d["EvidenceIDs"] = json.loads(d["EvidenceIDs"])
+44 | /                     except:
+45 | |                         pass
+   | |____________________________^
+46 |                           
+47 |           # Load Taxonomy Nodes
+   |
+
+E722 Do not use bare `except`
+  --> gap_engine/src/researchos/gap_engine/pipeline/stages.py:95:17
+   |
+93 |                 try:
+94 |                     supporting = json.loads(supporting)
+95 |                 except:
+   |                 ^^^^^^
+96 |                     supporting = []
+97 |             elif not supporting:
+   |
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> gap_engine/src/researchos/gap_engine/storage/manager.py:43:26
+   |
+41 |         manifest_path = output_dir / "GapManifest.csv"
+42 |         manifest_data = {
+43 |             "Timestamp": datetime.utcnow().isoformat() + "Z",
+   |                          ^^^^^^^^^^^^^^^^^
+44 |             "TrendCount": len(trends),
+45 |             "GapCount": len(gaps),
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+  --> gap_engine/tests/audit_dependencies.py:23:29
+   |
+21 |                                       if "gap" in alias.name:
+22 |                                           imports += 1
+23 | /                             elif isinstance(node, ast.ImportFrom):
+24 | |                                 if node.module and "gap" in node.module:
+   | |________________________________________________________________________^
+25 |                                       imports += 1
+26 |                       except Exception:
+   |
+help: Combine `if` statements using `and`
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+  --> gap_engine/tests/audit_dependencies.py:26:21
+   |
+24 |                                   if node.module and "gap" in node.module:
+25 |                                       imports += 1
+26 | /                     except Exception:
+27 | |                         pass
+   | |____________________________^
+28 |       return imports
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> gap_engine/tests/audit_dependencies.py:26:28
+   |
+24 |                                 if node.module and "gap" in node.module:
+25 |                                     imports += 1
+26 |                     except Exception:
+   |                            ^^^^^^^^^
+27 |                         pass
+28 |     return imports
+   |
+
+PLR1722 Use `sys.exit()` instead of `exit`
+  --> gap_engine/tests/audit_dependencies.py:53:9
+   |
+51 |     if sum(deps.values()) > 0:
+52 |         print("FAIL: Architecture isolation broken. Upstream engine depends on gap_engine.")
+53 |         exit(1)
+   |         ^^^^
+54 |     else:
+55 |         print("PASS: Architecture isolation confirmed.")
+   |
+help: Replace `exit` with `sys.exit()`
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> graph_engine/src/researchos/graph_engine/graph/edge.py:15:52
+   |
+13 |     EvidenceIDs: list[str]
+14 |     Confidence: float = 1.0
+15 |     Timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> graph_engine/src/researchos/graph_engine/graph/node.py:12:50
+   |
+10 |     NodeID: str
+11 |     NodeType: NodeType
+12 |     Created: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                  ^^^^^^^^^^^^^^^^^
+13 |     Version: int
+14 |     SourceIDs: list[str] = Field(default_factory=list)
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+PIE810 Call `startswith` once with a `tuple`
+  --> graph_engine/src/researchos/graph_engine/pipeline/stages.py:23:48
+   |
+21 |             for d in context.RawEntities:
+22 |                 for k, v in d.items():
+23 |                     if isinstance(v, str) and (v.startswith('[') or v.startswith('{')):
+   |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+24 |                         try:
+25 |                             d[k] = json.loads(v)
+   |
+help: Merge into a single `startswith` call
+
+PIE810 Call `startswith` once with a `tuple`
+  --> graph_engine/src/researchos/graph_engine/pipeline/stages.py:42:44
+   |
+40 |         for d in context.RawEvidence:
+41 |             for k, v in d.items():
+42 |                 if isinstance(v, str) and (v.startswith('[') or v.startswith('{')):
+   |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+43 |                     try:
+44 |                         d[k] = json.loads(v)
+   |
+help: Merge into a single `startswith` call
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> graph_engine/src/researchos/graph_engine/storage/manager.py:50:26
+   |
+48 |         manifest_path = output_dir / "GraphManifest.csv"
+49 |         manifest_data = {
+50 |             "Timestamp": datetime.utcnow().isoformat() + "Z",
+   |                          ^^^^^^^^^^^^^^^^^
+51 |             "NodeCount": len(nodes),
+52 |             "EdgeCount": len(edges),
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+PIE810 Call `startswith` once with a `tuple`
+  --> graph_engine/tests/audit_dependencies.py:9:16
+   |
+ 7 |     with open(filepath, 'r') as f:
+ 8 |         for line in f:
+ 9 |             if line.startswith('import ') or line.startswith('from '):
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+10 |                 imports.append(line.strip())
+11 |     return imports
+   |
+help: Merge into a single `startswith` call
+
+RUF059 Unpacked variable `current_mem` is never used
+  --> graph_engine/tests/benchmark.py:56:5
+   |
+55 |     end_time = time.time()
+56 |     current_mem, peak_mem = tracemalloc.get_traced_memory()
+   |     ^^^^^^^^^^^
+57 |     tracemalloc.stop()
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+
+F401 `.affiliation.Affiliation` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:1:26
+  |
+1 | from .affiliation import Affiliation
+  |                          ^^^^^^^^^^^
+2 | from .author import Author
+3 | from .base import BaseParsedObject
+  |
+help: Use an explicit re-export: `Affiliation as Affiliation`
+
+F401 `.author.Author` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:2:21
+  |
+1 | from .affiliation import Affiliation
+2 | from .author import Author
+  |                     ^^^^^^
+3 | from .base import BaseParsedObject
+4 | from .bounding_box import BoundingBox
+  |
+help: Use an explicit re-export: `Author as Author`
+
+F401 `.base.BaseParsedObject` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:3:19
+  |
+1 | from .affiliation import Affiliation
+2 | from .author import Author
+3 | from .base import BaseParsedObject
+  |                   ^^^^^^^^^^^^^^^^
+4 | from .bounding_box import BoundingBox
+5 | from .caption import Caption
+  |
+help: Use an explicit re-export: `BaseParsedObject as BaseParsedObject`
+
+F401 `.bounding_box.BoundingBox` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:4:27
+  |
+2 | from .author import Author
+3 | from .base import BaseParsedObject
+4 | from .bounding_box import BoundingBox
+  |                           ^^^^^^^^^^^
+5 | from .caption import Caption
+6 | from .claim_candidate import ClaimCandidate
+  |
+help: Use an explicit re-export: `BoundingBox as BoundingBox`
+
+F401 `.caption.Caption` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:5:22
+  |
+3 | from .base import BaseParsedObject
+4 | from .bounding_box import BoundingBox
+5 | from .caption import Caption
+  |                      ^^^^^^^
+6 | from .claim_candidate import ClaimCandidate
+7 | from .document import Document
+  |
+help: Use an explicit re-export: `Caption as Caption`
+
+F401 `.claim_candidate.ClaimCandidate` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:6:30
+  |
+4 | from .bounding_box import BoundingBox
+5 | from .caption import Caption
+6 | from .claim_candidate import ClaimCandidate
+  |                              ^^^^^^^^^^^^^^
+7 | from .document import Document
+8 | from .enums import EvidenceType, ObjectType
+  |
+help: Use an explicit re-export: `ClaimCandidate as ClaimCandidate`
+
+F401 `.document.Document` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:7:23
+  |
+5 | from .caption import Caption
+6 | from .claim_candidate import ClaimCandidate
+7 | from .document import Document
+  |                       ^^^^^^^^
+8 | from .enums import EvidenceType, ObjectType
+9 | from .equation import Equation
+  |
+help: Use an explicit re-export: `Document as Document`
+
+F401 `.enums.EvidenceType` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:8:20
+   |
+ 6 | from .claim_candidate import ClaimCandidate
+ 7 | from .document import Document
+ 8 | from .enums import EvidenceType, ObjectType
+   |                    ^^^^^^^^^^^^
+ 9 | from .equation import Equation
+10 | from .evidence import Evidence
+   |
+help: Use an explicit re-export: `EvidenceType as EvidenceType`
+
+F401 `.enums.ObjectType` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:8:34
+   |
+ 6 | from .claim_candidate import ClaimCandidate
+ 7 | from .document import Document
+ 8 | from .enums import EvidenceType, ObjectType
+   |                                  ^^^^^^^^^^
+ 9 | from .equation import Equation
+10 | from .evidence import Evidence
+   |
+help: Use an explicit re-export: `ObjectType as ObjectType`
+
+F401 `.equation.Equation` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:9:23
+   |
+ 7 | from .document import Document
+ 8 | from .enums import EvidenceType, ObjectType
+ 9 | from .equation import Equation
+   |                       ^^^^^^^^
+10 | from .evidence import Evidence
+11 | from .figure import Figure
+   |
+help: Use an explicit re-export: `Equation as Equation`
+
+F401 `.evidence.Evidence` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:10:23
+   |
+ 8 | from .enums import EvidenceType, ObjectType
+ 9 | from .equation import Equation
+10 | from .evidence import Evidence
+   |                       ^^^^^^^^
+11 | from .figure import Figure
+12 | from .footer import Footer
+   |
+help: Use an explicit re-export: `Evidence as Evidence`
+
+F401 `.figure.Figure` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:11:21
+   |
+ 9 | from .equation import Equation
+10 | from .evidence import Evidence
+11 | from .figure import Figure
+   |                     ^^^^^^
+12 | from .footer import Footer
+13 | from .header import Header
+   |
+help: Use an explicit re-export: `Figure as Figure`
+
+F401 `.footer.Footer` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:12:21
+   |
+10 | from .evidence import Evidence
+11 | from .figure import Figure
+12 | from .footer import Footer
+   |                     ^^^^^^
+13 | from .header import Header
+14 | from .list import List
+   |
+help: Use an explicit re-export: `Footer as Footer`
+
+F401 `.header.Header` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:13:21
+   |
+11 | from .figure import Figure
+12 | from .footer import Footer
+13 | from .header import Header
+   |                     ^^^^^^
+14 | from .list import List
+15 | from .list_item import ListItem
+   |
+help: Use an explicit re-export: `Header as Header`
+
+F401 `.list.List` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:14:19
+   |
+12 | from .footer import Footer
+13 | from .header import Header
+14 | from .list import List
+   |                   ^^^^
+15 | from .list_item import ListItem
+16 | from .page import Page
+   |
+help: Use an explicit re-export: `List as List`
+
+F401 `.list_item.ListItem` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:15:24
+   |
+13 | from .header import Header
+14 | from .list import List
+15 | from .list_item import ListItem
+   |                        ^^^^^^^^
+16 | from .page import Page
+17 | from .paragraph import Paragraph
+   |
+help: Use an explicit re-export: `ListItem as ListItem`
+
+F401 `.page.Page` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:16:19
+   |
+14 | from .list import List
+15 | from .list_item import ListItem
+16 | from .page import Page
+   |                   ^^^^
+17 | from .paragraph import Paragraph
+18 | from .reference import Reference
+   |
+help: Use an explicit re-export: `Page as Page`
+
+F401 `.paragraph.Paragraph` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:17:24
+   |
+15 | from .list_item import ListItem
+16 | from .page import Page
+17 | from .paragraph import Paragraph
+   |                        ^^^^^^^^^
+18 | from .reference import Reference
+19 | from .section import Section
+   |
+help: Use an explicit re-export: `Paragraph as Paragraph`
+
+F401 `.reference.Reference` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:18:24
+   |
+16 | from .page import Page
+17 | from .paragraph import Paragraph
+18 | from .reference import Reference
+   |                        ^^^^^^^^^
+19 | from .section import Section
+20 | from .sentence import Sentence
+   |
+help: Use an explicit re-export: `Reference as Reference`
+
+F401 `.section.Section` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:19:22
+   |
+17 | from .paragraph import Paragraph
+18 | from .reference import Reference
+19 | from .section import Section
+   |                      ^^^^^^^
+20 | from .sentence import Sentence
+21 | from .subsection import Subsection
+   |
+help: Use an explicit re-export: `Section as Section`
+
+F401 `.sentence.Sentence` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:20:23
+   |
+18 | from .reference import Reference
+19 | from .section import Section
+20 | from .sentence import Sentence
+   |                       ^^^^^^^^
+21 | from .subsection import Subsection
+22 | from .table import Table
+   |
+help: Use an explicit re-export: `Sentence as Sentence`
+
+F401 `.subsection.Subsection` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:21:25
+   |
+19 | from .section import Section
+20 | from .sentence import Sentence
+21 | from .subsection import Subsection
+   |                         ^^^^^^^^^^
+22 | from .table import Table
+23 | from .table_cell import TableCell
+   |
+help: Use an explicit re-export: `Subsection as Subsection`
+
+F401 `.table.Table` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:22:20
+   |
+20 | from .sentence import Sentence
+21 | from .subsection import Subsection
+22 | from .table import Table
+   |                    ^^^^^
+23 | from .table_cell import TableCell
+24 | from .text_block import TextBlock
+   |
+help: Use an explicit re-export: `Table as Table`
+
+F401 `.table_cell.TableCell` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:23:25
+   |
+21 | from .subsection import Subsection
+22 | from .table import Table
+23 | from .table_cell import TableCell
+   |                         ^^^^^^^^^
+24 | from .text_block import TextBlock
+   |
+help: Use an explicit re-export: `TableCell as TableCell`
+
+F401 `.text_block.TextBlock` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+  --> parsing_engine/src/researchos/parsing_engine/objects/__init__.py:24:25
+   |
+22 | from .table import Table
+23 | from .table_cell import TableCell
+24 | from .text_block import TextBlock
+   |                         ^^^^^^^^^
+   |
+help: Use an explicit re-export: `TextBlock as TextBlock`
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> parsing_engine/src/researchos/parsing_engine/objects/base.py:19:52
+   |
+17 |     Confidence: float = Field(ge=0.0, le=1.0)
+18 |     ParserVersion: int
+19 |     CreatedAt: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+20 |     Metadata: dict[str, Any] = Field(default_factory=dict)
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+RUF013 PEP 484 prohibits implicit `Optional`
+  --> parsing_engine/src/researchos/parsing_engine/pipeline/orchestrator.py:13:59
+   |
+11 |         self.stages = stages
+12 |
+13 |     def execute(self, context: ParseContext, start_stage: str = None) -> ParseContext:
+   |                                                           ^^^
+14 |         """
+15 |         Executes the pipeline on the given context.
+   |
+help: Convert to `T | None`
+
+BLE001 Do not catch blind exception: `Exception`
+  --> parsing_engine/src/researchos/parsing_engine/pipeline/orchestrator.py:44:20
+   |
+42 |                     break
+43 |                     
+44 |             except Exception as e:
+   |                    ^^^^^^^^^
+45 |                 context.add_error(f"Stage {stage.stage_name} crashed: {e!s}")
+46 |                 break
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> parsing_engine/src/researchos/parsing_engine/pipeline/stages.py:40:20
+   |
+38 |                     context.add_error("PDF has 0 pages")
+39 |                 doc.close()
+40 |             except Exception as e:
+   |                    ^^^^^^^^^
+41 |                 context.add_error(f"Invalid PDF: {e}")
+42 |         context.Flags["integrity_passed"] = len(context.Errors) == 0
+   |
+
+F841 Local variable `current_section_level` is assigned to but never used
+   --> parsing_engine/src/researchos/parsing_engine/pipeline/stages.py:145:9
+    |
+144 |         current_section = None
+145 |         current_section_level = 1
+    |         ^^^^^^^^^^^^^^^^^^^^^
+146 |         
+147 |         for block in context.Metrics.get("ordered_blocks", []):
+    |
+help: Remove assignment to unused variable `current_section_level`
+
+F841 Local variable `parent_page` is assigned to but never used
+   --> parsing_engine/src/researchos/parsing_engine/pipeline/stages.py:198:13
+    |
+196 |         for block in context.Metrics.get("ordered_blocks", []):
+197 |             page_num = block["page_num"]
+198 |             parent_page = page_id_map[page_num]
+    |             ^^^^^^^^^^^
+199 |             bbox = BoundingBox(x0=block["bbox"][0], y0=block["bbox"][1], x1=block["bbox"][2], y1=block["bbox"][3])
+    |
+help: Remove assignment to unused variable `parent_page`
+
+F401 `.manager.StorageManager` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> parsing_engine/src/researchos/parsing_engine/storage/__init__.py:1:22
+  |
+1 | from .manager import StorageManager
+  |                      ^^^^^^^^^^^^^^
+  |
+help: Use an explicit re-export: `StorageManager as StorageManager`
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> parsing_engine/src/researchos/parsing_engine/storage/manager.py:52:29
+   |
+50 |                 ArtifactType=obj_type,
+51 |                 ParserVersion=self.version_manager.parser_version,
+52 |                 CreatedTime=datetime.utcnow().isoformat() + "Z",
+   |                             ^^^^^^^^^^^^^^^^^
+53 |                 Checksum=file_hash,
+54 |                 StorageLocation=str(target_path),
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+TRY201 Use `raise` without specifying exception name
+  --> parsing_engine/src/researchos/parsing_engine/storage/manifest_store.py:38:19
+   |
+36 |             if os.path.exists(temp_path):
+37 |                 os.remove(temp_path)
+38 |             raise e
+   |                   ^
+39 |
+40 |     def read_local_manifest(self, source_path: Path) -> list[ArtifactRecord]:
+   |
+help: Remove exception name
+
+BLE001 Do not catch blind exception: `Exception`
+  --> parsing_engine/src/researchos/parsing_engine/storage/manifest_store.py:53:16
+   |
+51 |                 records.append(ArtifactRecord(**row))
+52 |             return records
+53 |         except Exception as e:
+   |                ^^^^^^^^^
+54 |             print("ERROR READING MANIFEST:", e)
+55 |             return []
+   |
+
+TRY201 Use `raise` without specifying exception name
+  --> parsing_engine/src/researchos/parsing_engine/storage/parquet_writer.py:38:19
+   |
+36 |             if os.path.exists(temp_path):
+37 |                 os.remove(temp_path)
+38 |             raise e
+   |                   ^
+   |
+help: Remove exception name
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> parsing_engine/src/researchos/parsing_engine/storage/recovery.py:13:52
+   |
+11 |     ReportID: str
+12 |     PDF_ID: str
+13 |     Timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+14 |     DetectedIssues: list[str]
+15 |     ActionsTaken: list[str]
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+BLE001 Do not catch blind exception: `Exception`
+  --> parsing_engine/src/researchos/parsing_engine/storage/recovery.py:53:16
+   |
+51 |             if not artifacts:
+52 |                 raise ValueError("Corrupted or empty manifest")
+53 |         except Exception as e:
+   |                ^^^^^^^^^
+54 |             report.DetectedIssues.append(f"Corrupted local manifest: {e!s}")
+55 |             self._purge_directory(output_dir)
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> parsing_engine/src/researchos/parsing_engine/storage/recovery.py:82:20
+   |
+80 |                 report.DetectedIssues.append(f"Permission denied accessing {art.ArtifactType}")
+81 |                 artifacts_valid = False
+82 |             except Exception as e:
+   |                    ^^^^^^^^^
+83 |                 report.DetectedIssues.append(f"Error accessing {art.ArtifactType}: {e!s}")
+84 |                 artifacts_valid = False
+   |
+
+ASYNC230 Async functions should not open files with blocking methods like `open`
+  --> pdf_engine/src/researchos/pdf_engine/connectors/arxiv_pdf.py:28:26
+   |
+26 |             async with session.get(pdf_url, timeout=30) as response:
+27 |                 if response.status == 200:
+28 |                     with open(target_path, "wb") as f:
+   |                          ^^^^
+29 |                         async for chunk in response.content.iter_chunked(8192):
+30 |                             f.write(chunk)
+   |
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+  --> pdf_engine/src/researchos/pdf_engine/connectors/arxiv_pdf.py:40:9
+   |
+38 |                       await asyncio.sleep(3)
+39 |                       return True, target_path, notes
+40 | /         except Exception:
+41 | |             pass
+   | |________________^
+42 |               
+43 |           return False, None, "{}"
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> pdf_engine/src/researchos/pdf_engine/connectors/arxiv_pdf.py:40:16
+   |
+38 |                     await asyncio.sleep(3)
+39 |                     return True, target_path, notes
+40 |         except Exception:
+   |                ^^^^^^^^^
+41 |             pass
+   |
+
+ASYNC230 Async functions should not open files with blocking methods like `open`
+  --> pdf_engine/src/researchos/pdf_engine/connectors/openalex_oa.py:37:38
+   |
+35 |                         async with session.get(oa_url, timeout=30) as pdf_resp:
+36 |                             if pdf_resp.status == 200:
+37 |                                 with open(target_path, "wb") as f:
+   |                                      ^^^^
+38 |                                     async for chunk in pdf_resp.content.iter_chunked(8192):
+39 |                                         f.write(chunk)
+   |
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+  --> pdf_engine/src/researchos/pdf_engine/connectors/openalex_oa.py:47:9
+   |
+45 |                                   })
+46 |                                   return True, target_path, notes
+47 | /         except Exception:
+48 | |             pass
+   | |________________^
+49 |               
+50 |           return False, None, "{}"
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> pdf_engine/src/researchos/pdf_engine/connectors/openalex_oa.py:47:16
+   |
+45 |                                 })
+46 |                                 return True, target_path, notes
+47 |         except Exception:
+   |                ^^^^^^^^^
+48 |             pass
+   |
+
+ASYNC230 Async functions should not open files with blocking methods like `open`
+  --> pdf_engine/src/researchos/pdf_engine/connectors/unpaywall.py:33:38
+   |
+31 |                         async with session.get(pdf_url, timeout=30) as pdf_resp:
+32 |                             if pdf_resp.status == 200:
+33 |                                 with open(target_path, "wb") as f:
+   |                                      ^^^^
+34 |                                     async for chunk in pdf_resp.content.iter_chunked(8192):
+35 |                                         f.write(chunk)
+   |
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+  --> pdf_engine/src/researchos/pdf_engine/connectors/unpaywall.py:43:9
+   |
+41 |                                   })
+42 |                                   return True, target_path, notes
+43 | /         except Exception:
+44 | |             pass
+   | |________________^
+45 |               
+46 |           return False, None, "{}"
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> pdf_engine/src/researchos/pdf_engine/connectors/unpaywall.py:43:16
+   |
+41 |                                 })
+42 |                                 return True, target_path, notes
+43 |         except Exception:
+   |                ^^^^^^^^^
+44 |             pass
+   |
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> pdf_engine/src/researchos/pdf_engine/orchestrator.py:90:47
+   |
+88 | …                     PageCount=pages,
+89 | …                     DownloadSource=connector.get_source_name(),
+90 | …                     DownloadTimestamp=datetime.utcnow().isoformat() + "Z",
+   |                                         ^^^^^^^^^^^^^^^^^
+91 | …                     VerificationStatus="Passed",
+92 | …                     Notes=notes
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+  --> pdf_engine/src/researchos/pdf_engine/processors/validator.py:32:9
+   |
+30 |                   if "%pdf-" not in header:
+31 |                       return False, "Failed_InvalidHeader", 0
+32 | /         except Exception:
+33 | |             pass # Fall back to strict parser
+   | |________________^
+34 |               
+35 |           # 3. Readability & Page Count via pypdf
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> pdf_engine/src/researchos/pdf_engine/processors/validator.py:32:16
+   |
+30 |                 if "%pdf-" not in header:
+31 |                     return False, "Failed_InvalidHeader", 0
+32 |         except Exception:
+   |                ^^^^^^^^^
+33 |             pass # Fall back to strict parser
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> pdf_engine/src/researchos/pdf_engine/processors/validator.py:42:16
+   |
+40 |                 return False, "Failed_EmptyPages", 0
+41 |             return True, "Passed", pages
+42 |         except Exception as e:
+   |                ^^^^^^^^^
+43 |             return False, f"Failed_Corrupted_{str(e)[:20]}", 0
+   |
+
+RUF059 Unpacked variable `pages` is never used
+  --> pdf_engine/tests/test_validator.py:10:20
+   |
+ 8 | def test_validator_missing_file():
+ 9 |     validator = IntegrityValidator()
+10 |     valid, status, pages = validator.validate(Path("does_not_exist.pdf"))
+   |                    ^^^^^
+11 |     assert not valid
+12 |     assert status == "Failed_Missing"
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+
+RUF059 Unpacked variable `pages` is never used
+  --> pdf_engine/tests/test_validator.py:20:20
+   |
+18 |         temp_path = Path(tf.name)
+19 |         
+20 |     valid, status, pages = validator.validate(temp_path)
+   |                    ^^^^^
+21 |     assert not valid
+22 |     assert status == "Failed_TooSmall"
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+
+RUF059 Unpacked variable `pages` is never used
+  --> pdf_engine/tests/test_validator.py:33:20
+   |
+31 |         temp_path = Path(tf.name)
+32 |         
+33 |     valid, status, pages = validator.validate(temp_path)
+   |                    ^^^^^
+34 |     assert not valid
+35 |     assert status == "Failed_HTML_Login"
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+
+BLE001 Do not catch blind exception: `Exception`
+  --> query_engine/src/researchos/query_engine/pipeline/orchestrator.py:24:16
+   |
+22 |                 if context.Errors:
+23 |                     break
+24 |         except Exception as e:
+   |                ^^^^^^^^^
+25 |             context.Errors.append(f"Pipeline crashed during {stage_name}: {e!s}")
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> query_engine/src/researchos/query_engine/pipeline/stages.py:42:16
+   |
+40 |                     if not matches.empty:
+41 |                         context.ResolvedEntityIDs.extend(matches['CanonicalID'].tolist())
+42 |         except Exception as e:
+   |                ^^^^^^^^^
+43 |             context.Errors.append(f"Entity resolution failed: {e}")
+44 |         return context
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> query_engine/src/researchos/query_engine/pipeline/stages.py:71:16
+   |
+69 |                             Provenance="EvidenceEngine"
+70 |                         ))
+71 |         except Exception as e:
+   |                ^^^^^^^^^
+72 |             context.Errors.append(f"Evidence retrieval failed: {e}")
+73 |         return context
+   |
+
+C403 Unnecessary list comprehension (rewrite as a set comprehension)
+  --> query_engine/src/researchos/query_engine/pipeline/stages.py:82:26
+   |
+80 | class AnswerAssemblyStage(QueryPipelineStage):
+81 |     def run(self, context: QueryContext) -> QueryContext:
+82 |         paper_ids = list(set([e.PaperID for e in context.RetrievedEvidence]))
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+83 |         ev_ids = list(set([e.EvidenceID for e in context.RetrievedEvidence]))
+84 |         citations = [] # Would pull from Citations table
+   |
+help: Rewrite as a set comprehension
+
+C403 Unnecessary list comprehension (rewrite as a set comprehension)
+  --> query_engine/src/researchos/query_engine/pipeline/stages.py:83:23
+   |
+81 |     def run(self, context: QueryContext) -> QueryContext:
+82 |         paper_ids = list(set([e.PaperID for e in context.RetrievedEvidence]))
+83 |         ev_ids = list(set([e.EvidenceID for e in context.RetrievedEvidence]))
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+84 |         citations = [] # Would pull from Citations table
+   |
+help: Rewrite as a set comprehension
+
+BLE001 Do not catch blind exception: `Exception`
+  --> reviewer_engine/src/researchos/reviewer_engine/pipeline/orchestrator.py:24:16
+   |
+22 |                 if context.Errors:
+23 |                     break
+24 |         except Exception as e:
+   |                ^^^^^^^^^
+25 |             context.Errors.append(f"Pipeline crashed during {stage_name}: {e!s}")
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> reviewer_engine/src/researchos/reviewer_engine/pipeline/stages.py:45:16
+   |
+43 |                 context.Entities = df.to_dict("records")
+44 |                 
+45 |         except Exception as e:
+   |                ^^^^^^^^^
+46 |             context.Errors.append(f"Load failed: {e!s}")
+47 |         return context
+   |
+
+F841 Local variable `total_issues` is assigned to but never used
+   --> reviewer_engine/src/researchos/reviewer_engine/pipeline/stages.py:166:9
+    |
+164 | class QualityScoringStage(ReviewerPipelineStage):
+165 |     def run(self, context: ReviewerContext) -> ReviewerContext:
+166 |         total_issues = len(context.Issues)
+    |         ^^^^^^^^^^^^
+167 |         total_unsupported = len(context.UnsupportedClaims)
+    |
+help: Remove assignment to unused variable `total_issues`
+
+F841 Local variable `runtime` is assigned to but never used
+  --> reviewer_engine/tests/benchmark.py:45:5
+   |
+43 |     start = time.time()
+44 |     context = orchestrator.execute(context)
+45 |     runtime = time.time() - start
+   |     ^^^^^^^
+46 |     
+47 |     sm = ReviewerStorageManager(base_dir=base_dir / "review_output")
+   |
+help: Remove assignment to unused variable `runtime`
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> runner/src/researchos/runner/runner/manifest.py:17:52
+   |
+15 | class UnifiedExecutionManifest(BaseModel):
+16 |     RunID: str
+17 |     StartTime: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+18 |     EndTime: str = ""
+19 |     TotalRuntimeSeconds: float = 0.0
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> runner/src/researchos/runner/runner/run_pipeline.py:21:15
+   |
+20 |     cmd = ["uv", "run", "python", script_path]
+21 |     print(f"[{datetime.utcnow().isoformat()}] Running {engine_name}...")
+   |               ^^^^^^^^^^^^^^^^^
+22 |     
+23 |     try:
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+F841 Local variable `result` is assigned to but never used
+  --> runner/src/researchos/runner/runner/run_pipeline.py:24:9
+   |
+23 |     try:
+24 |         result = subprocess.run(cmd, cwd=engine_dir, capture_output=True, text=True, check=True)
+   |         ^^^^^^
+25 |         status = "SUCCESS"
+26 |         errors = []
+   |
+help: Remove assignment to unused variable `result`
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> runner/src/researchos/runner/runner/run_pipeline.py:88:24
+   |
+86 |         manifest.SystemStatus = "SUCCESS"
+87 |         
+88 |     manifest.EndTime = datetime.utcnow().isoformat() + "Z"
+   |                        ^^^^^^^^^^^^^^^^^
+89 |     manifest.TotalRuntimeSeconds = time.perf_counter() - overall_start
+90 |     manifest.PeakMemoryMB = peak_mem
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+PIE810 Call `endswith` once with a `tuple`
+  --> runner/src/researchos/runner/runner/run_pipeline.py:97:20
+   |
+95 |         if "test_storage" in root or "output" in root:
+96 |             for f in files:
+97 |                 if f.endswith(".parquet") or f.endswith(".json") or f.endswith(".csv"):
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+98 |                     try:
+99 |                         total_bytes += os.path.getsize(os.path.join(root, f))
+   |
+help: Merge into a single `endswith` call
+
+E722 Do not use bare `except`
+   --> runner/src/researchos/runner/runner/run_pipeline.py:100:21
+    |
+ 98 |                     try:
+ 99 |                         total_bytes += os.path.getsize(os.path.join(root, f))
+100 |                     except:
+    |                     ^^^^^^
+101 |                         pass
+102 |     manifest.TotalStorageMB = total_bytes / (1024 * 1024)
+    |
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+   --> runner/src/researchos/runner/runner/run_pipeline.py:100:21
+    |
+ 98 |                       try:
+ 99 |                           total_bytes += os.path.getsize(os.path.join(root, f))
+100 | /                     except:
+101 | |                         pass
+    | |____________________________^
+102 |       manifest.TotalStorageMB = total_bytes / (1024 * 1024)
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> synthesis_engine/src/researchos/synthesis_engine/pipeline/orchestrator.py:24:16
+   |
+22 |                 if context.Errors:
+23 |                     break
+24 |         except Exception as e:
+   |                ^^^^^^^^^
+25 |             context.Errors.append(f"Pipeline crashed during {stage_name}: {e!s}")
+   |
+
+E722 Do not use bare `except`
+  --> synthesis_engine/src/researchos/synthesis_engine/pipeline/stages.py:26:29
+   |
+24 |                                 import ast
+25 |                                 ev["SourceEvidenceIDs"] = ast.literal_eval(ev["SourceEvidenceIDs"])
+26 |                             except:
+   |                             ^^^^^^
+27 |                                 ev["SourceEvidenceIDs"] = []
+28 |                         context.RawEvidence.append(ev)
+   |
+
+E722 Do not use bare `except`
+  --> synthesis_engine/src/researchos/synthesis_engine/pipeline/stages.py:40:25
+   |
+38 |                             import ast
+39 |                             ent["SourceEvidenceIDs"] = ast.literal_eval(ent["SourceEvidenceIDs"])
+40 |                         except:
+   |                         ^^^^^^
+41 |                             ent["SourceEvidenceIDs"] = []
+42 |                     context.RawEntities.append(ent)
+   |
+
+E722 Do not use bare `except`
+  --> synthesis_engine/src/researchos/synthesis_engine/pipeline/stages.py:69:25
+   |
+67 |                             import ast
+68 |                             gap["EvidenceIDs"] = ast.literal_eval(gap["EvidenceIDs"])
+69 |                         except:
+   |                         ^^^^^^
+70 |                             gap["EvidenceIDs"] = []
+71 |                     context.RawGaps.append(gap)
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> synthesis_engine/src/researchos/synthesis_engine/pipeline/stages.py:73:16
+   |
+71 |                     context.RawGaps.append(gap)
+72 |                 
+73 |         except Exception as e:
+   |                ^^^^^^^^^
+74 |             context.Errors.append(f"LoadEvidenceStage Failed: {e!s}")
+75 |         return context
+   |
+
+PIE810 Call `startswith` once with a `tuple`
+  --> taxonomy_engine/src/researchos/taxonomy_engine/pipeline/stages.py:25:48
+   |
+23 |             for d in context.RawGraphNodes:
+24 |                 for k, v in d.items():
+25 |                     if isinstance(v, str) and (v.startswith('{') or v.startswith('[')):
+   |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+26 |                         try:
+27 |                             d[k] = json.loads(v)
+   |
+help: Merge into a single `startswith` call
+
+PIE810 Call `startswith` once with a `tuple`
+  --> taxonomy_engine/src/researchos/taxonomy_engine/pipeline/stages.py:35:48
+   |
+33 |             for d in context.RawGraphEdges:
+34 |                 for k, v in d.items():
+35 |                     if isinstance(v, str) and (v.startswith('{') or v.startswith('[')):
+   |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+36 |                         try:
+37 |                             d[k] = json.loads(v)
+   |
+help: Merge into a single `startswith` call
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+  --> taxonomy_engine/src/researchos/taxonomy_engine/queries/statistics.py:25:13
+   |
+23 |                   paths = nx.single_source_shortest_path_length(self.nx_graph, roots[0])
+24 |                   depth = max(paths.values())
+25 | /             except Exception:
+26 | |                 pass
+   | |____________________^
+27 |                   
+28 |           # Average branching factor (out-degree of non-leaf nodes)
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> taxonomy_engine/src/researchos/taxonomy_engine/queries/statistics.py:25:20
+   |
+23 |                 paths = nx.single_source_shortest_path_length(self.nx_graph, roots[0])
+24 |                 depth = max(paths.values())
+25 |             except Exception:
+   |                    ^^^^^^^^^
+26 |                 pass
+   |
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> taxonomy_engine/src/researchos/taxonomy_engine/storage/manager.py:50:26
+   |
+48 |         manifest_path = output_dir / "TaxonomyManifest.csv"
+49 |         manifest_data = {
+50 |             "Timestamp": datetime.utcnow().isoformat() + "Z",
+   |                          ^^^^^^^^^^^^^^^^^
+51 |             "NodeCount": len(nodes),
+52 |             "EdgeCount": len(edges),
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+DTZ003 `datetime.datetime.utcnow()` used
+  --> taxonomy_engine/src/researchos/taxonomy_engine/taxonomy/hierarchy.py:17:52
+   |
+15 |     EvidenceIDs: list[str]
+16 |     Confidence: float = 1.0
+17 |     Timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+   |                                                    ^^^^^^^^^^^^^^^^^
+18 |
+19 | class TaxonomyHierarchy:
+   |
+help: Use `datetime.datetime.now(tz=...)` instead
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+  --> taxonomy_engine/src/researchos/taxonomy_engine/validation/validator.py:38:13
+   |
+36 |           for node_id in self.nx_graph.nodes:
+37 |               node = self.hierarchy.get_node(node_id)
+38 | /             if node and node.NodeType.value != "Root":
+39 | |                 if self.nx_graph.in_degree(node_id) == 0:
+   | |_________________________________________________________^
+40 |                       self.errors.append(f"Orphan taxonomy node detected: {node_id}")
+   |
+help: Combine `if` statements using `and`
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+  --> taxonomy_engine/tests/audit_dependencies.py:23:29
+   |
+21 |                                       if "taxonomy_engine" in alias.name or "taxonomy" in alias.name:
+22 |                                           imports += 1
+23 | /                             elif isinstance(node, ast.ImportFrom):
+24 | |                                 if node.module and ("taxonomy_engine" in node.module or "taxonomy" in node.module):
+   | |___________________________________________________________________________________________________________________^
+25 |                                       imports += 1
+26 |                       except Exception:
+   |
+help: Combine `if` statements using `and`
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+  --> taxonomy_engine/tests/audit_dependencies.py:26:21
+   |
+24 |                                   if node.module and ("taxonomy_engine" in node.module or "taxonomy" in node.module):
+25 |                                       imports += 1
+26 | /                     except Exception:
+27 | |                         pass
+   | |____________________________^
+28 |       return imports
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> taxonomy_engine/tests/audit_dependencies.py:26:28
+   |
+24 |                                 if node.module and ("taxonomy_engine" in node.module or "taxonomy" in node.module):
+25 |                                     imports += 1
+26 |                     except Exception:
+   |                            ^^^^^^^^^
+27 |                         pass
+28 |     return imports
+   |
+
+PLR1722 Use `sys.exit()` instead of `exit`
+  --> taxonomy_engine/tests/audit_dependencies.py:49:9
+   |
+47 |     if parsing_imports > 0 or evidence_imports > 0 or entity_imports > 0 or graph_imports > 0:
+48 |         print("FAIL: Architecture isolation broken. Upstream engine depends on taxonomy_engine.")
+49 |         exit(1)
+   |         ^^^^
+50 |     else:
+51 |         print("PASS: Architecture isolation confirmed.")
+   |
+help: Replace `exit` with `sys.exit()`
+
+BLE001 Do not catch blind exception: `Exception`
+  --> writing_engine/src/researchos/writing_engine/pipeline/orchestrator.py:24:16
+   |
+22 |                 if context.Errors:
+23 |                     break
+24 |         except Exception as e:
+   |                ^^^^^^^^^
+25 |             context.Errors.append(f"Pipeline crashed during {stage_name}: {e!s}")
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> writing_engine/src/researchos/writing_engine/pipeline/stages.py:37:16
+   |
+35 |                     context.CitationMap[c["DOI"]] = c["CitationKey"]
+36 |                     context.CitationMap[c["PaperID"]] = c["CitationKey"]
+37 |         except Exception as e:
+   |                ^^^^^^^^^
+38 |             context.Errors.append(f"Load failed: {e!s}")
+39 |         return context
+   |
+
+Found 168 errors.
+No fixes available (28 hidden fixes can be enabled with the `--unsafe-fixes` option).

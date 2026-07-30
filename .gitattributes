@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.py text diff=python
+*.js text diff=javascript
+*.ts text diff=javascript
+*.tsx text diff=javascript
+*.jsx text diff=javascript
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary

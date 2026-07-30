@@ -1,0 +1,3 @@
+PaperID,DOI,Title,Authors,Year,Venue
+2401.00001_v2,10.1234/test1,Attention is All You Need,"Vaswani, Ashish, Shazeer, Noam, Parmar, Niki",2017,NeurIPS
+2401.00002_v2,10.1234/test2,BERT: Pre-training of Deep Bidirectional Transformers,"Devlin, Jacob, Chang, Ming-Wei, Lee, Kenton, Toutanova, Kristina",2018,NAACL

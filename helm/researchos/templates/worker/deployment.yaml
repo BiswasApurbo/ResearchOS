@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: researchos-worker
+  labels:
+    app: researchos
+    component: worker
+spec:
+  replicas: {{ .Values.worker.replicaCount }}
+  selector:
+    matchLabels:
+      app: researchos
+      component: worker
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: researchos
+        component: worker
+    spec:
+      containers:
+        - name: worker
+          image: "{{ .Values.image.registry }}/{{ .Values.image.worker.repository }}:{{ .Values.image.worker.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          envFrom:
+            - configMapRef:
+                name: researchos-config
+            - secretRef:
+                name: researchos-secrets
+          env:
+            - name: DATABASE_URL
+              value: "postgresql+asyncpg://researchos:$(POSTGRES_PASSWORD)@researchos-postgres:5432/researchos_db"
+            - name: MINIO_SECRET_KEY
+              value: "$(MINIO_ROOT_PASSWORD)"
+          # Celery ping check for liveness
+          livenessProbe:
+            exec:
+              command:
+                - celery
+                - -A
+                - researchos.api.worker.celery_app
+                - inspect
+                - ping
+                - -d
+                - celery@$HOSTNAME
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 10
+          resources:
+{{ toYaml .Values.worker.resources | indent 12 }}

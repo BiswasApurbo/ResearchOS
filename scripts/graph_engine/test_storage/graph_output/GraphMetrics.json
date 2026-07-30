@@ -1,0 +1,8 @@
+{
+    "ValidationPassed": true,
+    "NodeCount": 3491,
+    "EdgeCount": 3474,
+    "ConnectedComponents": 19,
+    "LargestConnectedComponent": 662,
+    "AverageDegree": 1.9902606702950445
+}

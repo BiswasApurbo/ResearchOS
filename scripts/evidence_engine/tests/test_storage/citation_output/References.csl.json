@@ -1,0 +1,14 @@
+[
+    {
+        "id": "Vaswani2017",
+        "type": "article-journal",
+        "title": "Vaswani2017",
+        "DOI": "10.1234/test1"
+    },
+    {
+        "id": "Devlin2018",
+        "type": "article-journal",
+        "title": "Devlin2018",
+        "DOI": "10.1234/test2"
+    }
+]

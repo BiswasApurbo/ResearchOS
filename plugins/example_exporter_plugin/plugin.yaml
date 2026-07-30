@@ -1,0 +1,7 @@
+id: "com.example.exporter"
+name: "Markdown Exporter"
+version: "1.0.0"
+author: "ResearchOS"
+description: "Exports artifacts to Markdown."
+entrypoint: "exporter:ExporterPlugin"
+researchos_version: ">=0.1.0"

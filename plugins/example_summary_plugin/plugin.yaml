@@ -1,0 +1,7 @@
+id: "com.example.summary"
+name: "Summary Plugin"
+version: "1.0.0"
+author: "ResearchOS"
+description: "Generates a brief summary of the final review output."
+entrypoint: "summary:SummaryPlugin"
+researchos_version: ">=0.1.0"

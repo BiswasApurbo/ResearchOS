@@ -1,0 +1,7 @@
+ArtifactID,ArtifactType,ParserVersion,CreatedTime,Checksum,StorageLocation,Compression,ProducerStage,Dependencies,Status,StorageAdapter
+2401.00020_v2_Document,Document,2,2026-07-30T16:04:30.524056Z,2e777828067a748931ee5493b24ac34d1769af8fec01bc9e60d3c35eed5e1199,tests/test_storage/2401.00020_v2/Document.parquet,snappy,ObjectConstruction,[],VERIFIED,local_fs
+2401.00020_v2_Page,Page,2,2026-07-30T16:04:30.525315Z,053b359416e6e9b54e1f446c1c4fb06bddc02188097e411e37da8dd371789704,tests/test_storage/2401.00020_v2/Page.parquet,snappy,ObjectConstruction,[],VERIFIED,local_fs
+2401.00020_v2_Paragraph,Paragraph,2,2026-07-30T16:04:30.527651Z,94ae328b6b155e8ee8d264b78850a5782321e7de2f9370e4d23f807bc4069b73,tests/test_storage/2401.00020_v2/Paragraph.parquet,snappy,ObjectConstruction,[],VERIFIED,local_fs
+2401.00020_v2_Sentence,Sentence,2,2026-07-30T16:04:30.532120Z,55624409ddac7f38dc811ef3e53e4869cc2438c7901da2ad659ebbd7847f91c0,tests/test_storage/2401.00020_v2/Sentence.parquet,snappy,ObjectConstruction,[],VERIFIED,local_fs
+2401.00020_v2_Section,Section,2,2026-07-30T16:04:30.533564Z,9982afb6ca28022ea365b1af3ec5c95abd6d01d4be7096b4c9ef08f5290953a1,tests/test_storage/2401.00020_v2/Section.parquet,snappy,ObjectConstruction,[],VERIFIED,local_fs
+2401.00020_v2_Reference,Reference,2,2026-07-30T16:04:30.541944Z,4b2d1e4ddff4c86ef061c871415c4a7548c199de3370bbdcdde345c7a4946fc2,tests/test_storage/2401.00020_v2/Reference.parquet,snappy,ObjectConstruction,[],VERIFIED,local_fs

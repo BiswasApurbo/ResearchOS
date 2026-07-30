@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: researchos-postgres
+  labels:
+    app: researchos
+    component: postgres
+spec:
+  serviceName: "researchos-postgres"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: researchos
+      component: postgres
+  template:
+    metadata:
+      labels:
+        app: researchos
+        component: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:15-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              value: "researchos"
+            - name: POSTGRES_DB
+              value: "researchos_db"
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: researchos-secrets
+                  key: POSTGRES_PASSWORD
+          volumeMounts:
+            - name: pgdata
+              mountPath: /var/lib/postgresql/data
+          resources:
+{{ toYaml .Values.postgres.resources | indent 12 }}
+  volumeClaimTemplates:
+    - metadata:
+        name: pgdata
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: {{ .Values.postgres.storage }}

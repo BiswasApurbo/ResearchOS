@@ -1,0 +1,23 @@
+[project]
+name = "researchos-evidence-engine"
+version = "0.1.0"
+description = "ResearchOS Evidence Extraction Engine"
+requires-python = ">=3.11"
+dependencies = [
+    "pyarrow>=15.0.0",
+    "tqdm>=4.66.1",
+    "researchos-core",
+    "researchos-parsing-engine"
+]
+
+
+
+[tool.uv.sources]
+researchos-core = { workspace = true }
+researchos-parsing-engine = { workspace = true }
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,442 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/apurbobiswas/Projects/ResearchOS/scripts
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 55 items
+
+connector_layer/tests/test_arxiv.py FFF.                                 [  7%]
+connector_layer/tests/test_crossref.py FFFFF                             [ 16%]
+connector_layer/tests/test_hardening.py .FF                              [ 21%]
+connector_layer/tests/test_openalex.py FFF                               [ 27%]
+connector_layer/tests/test_semanticscholar.py FFF.                       [ 34%]
+contradiction_engine/tests/test_fault_injection.py ..                    [ 38%]
+contradiction_engine/tests/test_recovery.py .                            [ 40%]
+entity_engine/tests/test_pipeline.py ...                                 [ 45%]
+evidence_engine/tests/test_advanced.py ...                               [ 50%]
+evidence_engine/tests/test_pipeline.py ....                              [ 58%]
+gap_engine/tests/test_fault_injection.py ..                              [ 61%]
+gap_engine/tests/test_recovery.py .                                      [ 63%]
+parsing_engine/tests/storage/test_recovery.py ....                       [ 70%]
+parsing_engine/tests/storage/test_storage.py ....                        [ 78%]
+parsing_engine/tests/test_integration.py .                               [ 80%]
+parsing_engine/tests/test_objects.py ..                                  [ 83%]
+parsing_engine/tests/test_pipeline.py FFF                                [ 89%]
+pdf_engine/tests/test_validator.py ...                                   [ 94%]
+query_engine/tests/test_queries.py .                                     [ 96%]
+reviewer_engine/tests/test_faults.py ..                                  [100%]
+
+=================================== FAILURES ===================================
+______________________ test_arxiv_happy_path_and_adapter _______________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+__________________________ test_arxiv_empty_response ___________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+______________________________ test_arxiv_timeout ______________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_____________________ test_crossref_happy_path_and_adapter _____________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_________________________ test_crossref_empty_response _________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+____________________________ test_crossref_timeout _____________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+___________________________ test_crossref_rate_limit ___________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_______________________ test_crossref_adapter_malformed ________________________
+
+    def test_crossref_adapter_malformed():
+        adapter = CrossrefAdapter()
+        records = adapter.parse([{"malformed": "yes", "DOI": None}], "timestamp")
+>       assert len(records) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+connector_layer/tests/test_crossref.py:79: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  CrossrefAdapter:crossref_adapter.py:18 Failed to normalize Crossref record: 1 validation error for UnifiedPaperRecord
+DOI
+  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.13/v/string_type
+__________________________ test_atomic_writer_safety ___________________________
+
+    def test_atomic_writer_safety():
+        writer = CSVWriter()
+        records = [UnifiedPaperRecord(GlobalID="PPR-123", Title="Test", Year="2020")]
+    
+        with tempfile.NamedTemporaryFile(delete=False) as tf:
+            temp_path = tf.name
+    
+        try:
+>           writer.write(records, temp_path)
+            ^^^^^^^^^^^^
+E           AttributeError: 'CSVWriter' object has no attribute 'write'
+
+connector_layer/tests/test_hardening.py:30: AttributeError
+___________________________ test_global_idempotency ____________________________
+
+tmp_path = PosixPath('/private/var/folders/j2/v4gg_53s0js70npkksstk__h0000gn/T/pytest-of-apurbobiswas/pytest-18/test_global_idempotency0')
+
+    def test_global_idempotency(tmp_path):
+        output_path = str(tmp_path / "PaperMetadata.csv")
+        writer = CSVWriter()
+    
+        # Run 1
+        records1 = [UnifiedPaperRecord(GlobalID="PPR-1", Title="A", DOI="10.1/1")]
+>       writer.write(records1, output_path)
+        ^^^^^^^^^^^^
+E       AttributeError: 'CSVWriter' object has no attribute 'write'
+
+connector_layer/tests/test_hardening.py:46: AttributeError
+_________________________ test_openalex_fetch_success __________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_______________________ test_openalex_retry_and_timeout ________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_________________________ test_openalex_empty_results __________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+________________________ test_s2_happy_path_and_adapter ________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+____________________________ test_s2_empty_response ____________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_______________________________ test_s2_timeout ________________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+________________________ test_pipeline_execution_order _________________________
+
+empty_context = ParseContext(PDF_ID='test_pdf_id', ParserVersion=1, InputPath=PosixPath('dummy.pdf'), WorkingDirectory=PosixPath('/tmp...und: dummy.pdf'], Timing={'IntegrityCheck': 1.2159347534179688e-05}, Confidence=1.0, Flags={'integrity_passed': False})
+
+    def test_pipeline_execution_order(empty_context):
+        stages = [IntegrityCheckStage(), DocumentClassificationStage(), ConfidenceScoringStage()]
+        orchestrator = PipelineOrchestrator(stages)
+        result = orchestrator.execute(empty_context)
+    
+        assert "IntegrityCheck" in result.Timing
+>       assert "DocumentClassification" in result.Timing
+E       AssertionError: assert 'DocumentClassification' in {'IntegrityCheck': 1.2159347534179688e-05}
+E        +  where {'IntegrityCheck': 1.2159347534179688e-05} = ParseContext(PDF_ID='test_pdf_id', ParserVersion=1, InputPath=PosixPath('dummy.pdf'), WorkingDirectory=PosixPath('/tmp...und: dummy.pdf'], Timing={'IntegrityCheck': 1.2159347534179688e-05}, Confidence=1.0, Flags={'integrity_passed': False}).Timing
+
+parsing_engine/tests/test_pipeline.py:43: AssertionError
+_____________________________ test_pipeline_resume _____________________________
+
+empty_context = ParseContext(PDF_ID='test_pdf_id', ParserVersion=1, InputPath=PosixPath('dummy.pdf'), WorkingDirectory=PosixPath('/tmp...tClassification crashed: no such file: 'dummy.pdf'"], Timing={'IntegrityCheck_skipped': 0.0}, Confidence=1.0, Flags={})
+
+    def test_pipeline_resume(empty_context):
+        stages = [IntegrityCheckStage(), DocumentClassificationStage(), ConfidenceScoringStage()]
+        orchestrator = PipelineOrchestrator(stages)
+        # Resume from DocumentClassification
+        result = orchestrator.execute(empty_context, start_stage="DocumentClassification")
+    
+        assert result.Timing["IntegrityCheck_skipped"] == 0.0
+>       assert "DocumentClassification" in result.Timing
+E       assert 'DocumentClassification' in {'IntegrityCheck_skipped': 0.0}
+E        +  where {'IntegrityCheck_skipped': 0.0} = ParseContext(PDF_ID='test_pdf_id', ParserVersion=1, InputPath=PosixPath('dummy.pdf'), WorkingDirectory=PosixPath('/tmp...tClassification crashed: no such file: 'dummy.pdf'"], Timing={'IntegrityCheck_skipped': 0.0}, Confidence=1.0, Flags={}).Timing
+
+parsing_engine/tests/test_pipeline.py:57: AssertionError
+________________________ test_pipeline_failure_handling ________________________
+
+empty_context = ParseContext(PDF_ID='test_pdf_id', ParserVersion=1, InputPath=PosixPath('dummy.pdf'), WorkingDirectory=PosixPath('/tmp...und: dummy.pdf'], Timing={'IntegrityCheck': 5.9604644775390625e-06}, Confidence=1.0, Flags={'integrity_passed': False})
+
+    def test_pipeline_failure_handling(empty_context):
+        stages = [IntegrityCheckStage(), FailingStage(), ConfidenceScoringStage()]
+        orchestrator = PipelineOrchestrator(stages)
+        result = orchestrator.execute(empty_context)
+    
+        assert "IntegrityCheck" in result.Timing
+>       assert "Intentional Failure" in result.Errors
+E       AssertionError: assert 'Intentional Failure' in ['Input file not found: dummy.pdf']
+E        +  where ['Input file not found: dummy.pdf'] = ParseContext(PDF_ID='test_pdf_id', ParserVersion=1, InputPath=PosixPath('dummy.pdf'), WorkingDirectory=PosixPath('/tmp...und: dummy.pdf'], Timing={'IntegrityCheck': 5.9604644775390625e-06}, Confidence=1.0, Flags={'integrity_passed': False}).Errors
+
+parsing_engine/tests/test_pipeline.py:70: AssertionError
+=============================== warnings summary ===============================
+connector_layer/src/researchos/connector_layer/config.py:5
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/src/researchos/connector_layer/config.py:5: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+connector_layer/tests/test_arxiv.py:21
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_arxiv.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_arxiv.py:52
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_arxiv.py:52: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_arxiv.py:62
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_arxiv.py:62: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_crossref.py:21
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_crossref.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_crossref.py:47
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_crossref.py:47: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_crossref.py:56
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_crossref.py:56: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_crossref.py:65
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_crossref.py:65: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_openalex.py:34
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_openalex.py:34: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_openalex.py:57
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_openalex.py:57: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_openalex.py:73
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_openalex.py:73: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_semanticscholar.py:25
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_semanticscholar.py:25: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_semanticscholar.py:50
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_semanticscholar.py:50: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+connector_layer/tests/test_semanticscholar.py:59
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/connector_layer/tests/test_semanticscholar.py:59: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+contradiction_engine/src/researchos/contradiction_engine/pipeline/context.py:12
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/contradiction_engine/src/researchos/contradiction_engine/pipeline/context.py:12: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ContradictionContext(BaseModel):
+
+entity_engine/src/researchos/entity_engine/pipeline/context.py:7
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/entity_engine/src/researchos/entity_engine/pipeline/context.py:7: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ResolutionContext(BaseModel):
+
+gap_engine/src/researchos/gap_engine/pipeline/context.py:13
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/gap_engine/src/researchos/gap_engine/pipeline/context.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class GapContext(BaseModel):
+
+<frozen importlib._bootstrap>:241
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:241
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+query_engine/src/researchos/query_engine/pipeline/context.py:12
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/query_engine/src/researchos/query_engine/pipeline/context.py:12: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class QueryContext(BaseModel):
+
+reviewer_engine/src/researchos/reviewer_engine/pipeline/context.py:14
+  /Users/apurbobiswas/Projects/ResearchOS/scripts/reviewer_engine/src/researchos/reviewer_engine/pipeline/context.py:14: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReviewerContext(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.15-final-0 _______________
+
+Name                                                                                 Stmts   Miss  Cover
+--------------------------------------------------------------------------------------------------------
+connector_layer/src/researchos/connector_layer/adapters/arxiv_adapter.py                35     18    49%
+connector_layer/src/researchos/connector_layer/adapters/base_adapter.py                  7      1    86%
+connector_layer/src/researchos/connector_layer/adapters/crossref_adapter.py             35      3    91%
+connector_layer/src/researchos/connector_layer/adapters/semanticscholar_adapter.py      27      2    93%
+connector_layer/src/researchos/connector_layer/config.py                                13      0   100%
+connector_layer/src/researchos/connector_layer/connectors/arxiv.py                      40     27    32%
+connector_layer/src/researchos/connector_layer/connectors/base.py                        9      0   100%
+connector_layer/src/researchos/connector_layer/connectors/crossref.py                   48     34    29%
+connector_layer/src/researchos/connector_layer/connectors/openalex.py                   60     46    23%
+connector_layer/src/researchos/connector_layer/connectors/semanticscholar.py            50     36    28%
+connector_layer/src/researchos/connector_layer/exceptions.py                             4      0   100%
+connector_layer/src/researchos/connector_layer/logger.py                                35     21    40%
+connector_layer/src/researchos/connector_layer/models.py                                35      0   100%
+connector_layer/src/researchos/connector_layer/processors/validator.py                  27      2    93%
+connector_layer/src/researchos/connector_layer/writers/csv_writer.py                    35     26    26%
+contradiction_engine/src/researchos/contradiction_engine/__init__.py                     0      0   100%
+contradiction_engine/src/researchos/contradiction_engine/contradiction/__init__.py       0      0   100%
+contradiction_engine/src/researchos/contradiction_engine/contradiction/models.py        37      0   100%
+contradiction_engine/src/researchos/contradiction_engine/contradiction/schema.py        10      0   100%
+contradiction_engine/src/researchos/contradiction_engine/pipeline/__init__.py            0      0   100%
+contradiction_engine/src/researchos/contradiction_engine/pipeline/context.py            19      0   100%
+contradiction_engine/src/researchos/contradiction_engine/pipeline/interfaces.py          6      1    83%
+contradiction_engine/src/researchos/contradiction_engine/pipeline/stages.py            101     75    26%
+contradiction_engine/src/researchos/contradiction_engine/storage/__init__.py             0      0   100%
+contradiction_engine/src/researchos/contradiction_engine/storage/manager.py             40     30    25%
+contradiction_engine/src/researchos/contradiction_engine/validation/__init__.py          0      0   100%
+contradiction_engine/src/researchos/contradiction_engine/validation/validator.py        21      1    95%
+entity_engine/src/researchos/entity_engine/objects/__init__.py                           6      0   100%
+entity_engine/src/researchos/entity_engine/objects/alias.py                              9      0   100%
+entity_engine/src/researchos/entity_engine/objects/canonical_entity.py                  20      0   100%
+entity_engine/src/researchos/entity_engine/objects/enums.py                             20      0   100%
+entity_engine/src/researchos/entity_engine/objects/metrics.py                           17      0   100%
+entity_engine/src/researchos/entity_engine/objects/review_queue.py                      12      0   100%
+entity_engine/src/researchos/entity_engine/pipeline/context.py                          17      0   100%
+entity_engine/src/researchos/entity_engine/pipeline/interfaces.py                        5      0   100%
+entity_engine/src/researchos/entity_engine/pipeline/stages.py                          164     41    75%
+evidence_engine/src/researchos/evidence_engine/pipeline/__init__.py                      4      0   100%
+evidence_engine/src/researchos/evidence_engine/pipeline/context.py                      15      0   100%
+evidence_engine/src/researchos/evidence_engine/pipeline/interfaces.py                   10      2    80%
+evidence_engine/src/researchos/evidence_engine/pipeline/orchestrator.py                 11      6    45%
+evidence_engine/src/researchos/evidence_engine/pipeline/stages.py                      203     66    67%
+gap_engine/src/researchos/gap_engine/__init__.py                                         0      0   100%
+gap_engine/src/researchos/gap_engine/gap/__init__.py                                     0      0   100%
+gap_engine/src/researchos/gap_engine/gap/models.py                                      43      0   100%
+gap_engine/src/researchos/gap_engine/gap/schema.py                                      14      0   100%
+gap_engine/src/researchos/gap_engine/pipeline/__init__.py                                0      0   100%
+gap_engine/src/researchos/gap_engine/pipeline/context.py                                22      0   100%
+gap_engine/src/researchos/gap_engine/pipeline/interfaces.py                              6      1    83%
+gap_engine/src/researchos/gap_engine/pipeline/stages.py                                 88     61    31%
+gap_engine/src/researchos/gap_engine/storage/__init__.py                                 0      0   100%
+gap_engine/src/researchos/gap_engine/storage/manager.py                                 38     28    26%
+gap_engine/src/researchos/gap_engine/validation/__init__.py                              0      0   100%
+gap_engine/src/researchos/gap_engine/validation/validator.py                            23      1    96%
+parsing_engine/src/researchos/parsing_engine/models.py                                  21      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/__init__.py                        24      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/affiliation.py                      6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/author.py                           6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/base.py                            16      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/bounding_box.py                     6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/caption.py                          6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/claim_candidate.py                 12      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/document.py                         6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/enums.py                           47      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/equation.py                         6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/evidence.py                        19      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/figure.py                           5      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/footer.py                           5      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/header.py                           5      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/list.py                             5      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/list_item.py                        6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/page.py                             6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/paragraph.py                        5      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/reference.py                        6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/section.py                          6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/sentence.py                         6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/subsection.py                       6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/table.py                            6      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/table_cell.py                       8      0   100%
+parsing_engine/src/researchos/parsing_engine/objects/text_block.py                       5      0   100%
+parsing_engine/src/researchos/parsing_engine/pipeline/context.py                        25      1    96%
+parsing_engine/src/researchos/parsing_engine/pipeline/orchestrator.py                   29      2    93%
+parsing_engine/src/researchos/parsing_engine/pipeline/stage.py                          23      4    83%
+parsing_engine/src/researchos/parsing_engine/pipeline/stages.py                        169      7    96%
+parsing_engine/src/researchos/parsing_engine/storage/__init__.py                         1      0   100%
+parsing_engine/src/researchos/parsing_engine/storage/artifact_registry.py               13      0   100%
+parsing_engine/src/researchos/parsing_engine/storage/cache_key.py                        8      0   100%
+parsing_engine/src/researchos/parsing_engine/storage/cache_manager.py                   19      7    63%
+parsing_engine/src/researchos/parsing_engine/storage/manager.py                         42      0   100%
+parsing_engine/src/researchos/parsing_engine/storage/manifest_store.py                  49     11    78%
+parsing_engine/src/researchos/parsing_engine/storage/parquet_writer.py                  29      5    83%
+parsing_engine/src/researchos/parsing_engine/storage/recovery.py                        73     16    78%
+parsing_engine/src/researchos/parsing_engine/storage/version_manager.py                  5      0   100%
+pdf_engine/src/researchos/pdf_engine/processors/validator.py                            27     12    56%
+query_engine/src/researchos/query_engine/pipeline/context.py                            25      0   100%
+query_engine/src/researchos/query_engine/pipeline/interfaces.py                          6      1    83%
+query_engine/src/researchos/query_engine/pipeline/stages.py                             72     43    40%
+query_engine/src/researchos/query_engine/query/models.py                                26      0   100%
+reviewer_engine/src/researchos/reviewer_engine/pipeline/context.py                      23      0   100%
+reviewer_engine/src/researchos/reviewer_engine/pipeline/interfaces.py                    6      1    83%
+reviewer_engine/src/researchos/reviewer_engine/pipeline/stages.py                       90     56    38%
+reviewer_engine/src/researchos/reviewer_engine/reviewer/models.py                       34      0   100%
+--------------------------------------------------------------------------------------------------------
+TOTAL                                                                                 2490    695    72%
+=========================== short test summary info ============================
+FAILED connector_layer/tests/test_arxiv.py::test_arxiv_happy_path_and_adapter
+FAILED connector_layer/tests/test_arxiv.py::test_arxiv_empty_response - Faile...
+FAILED connector_layer/tests/test_arxiv.py::test_arxiv_timeout - Failed: asyn...
+FAILED connector_layer/tests/test_crossref.py::test_crossref_happy_path_and_adapter
+FAILED connector_layer/tests/test_crossref.py::test_crossref_empty_response
+FAILED connector_layer/tests/test_crossref.py::test_crossref_timeout - Failed...
+FAILED connector_layer/tests/test_crossref.py::test_crossref_rate_limit - Fai...
+FAILED connector_layer/tests/test_crossref.py::test_crossref_adapter_malformed
+FAILED connector_layer/tests/test_hardening.py::test_atomic_writer_safety - A...
+FAILED connector_layer/tests/test_hardening.py::test_global_idempotency - Att...
+FAILED connector_layer/tests/test_openalex.py::test_openalex_fetch_success - ...
+FAILED connector_layer/tests/test_openalex.py::test_openalex_retry_and_timeout
+FAILED connector_layer/tests/test_openalex.py::test_openalex_empty_results - ...
+FAILED connector_layer/tests/test_semanticscholar.py::test_s2_happy_path_and_adapter
+FAILED connector_layer/tests/test_semanticscholar.py::test_s2_empty_response
+FAILED connector_layer/tests/test_semanticscholar.py::test_s2_timeout - Faile...
+FAILED parsing_engine/tests/test_pipeline.py::test_pipeline_execution_order
+FAILED parsing_engine/tests/test_pipeline.py::test_pipeline_resume - assert '...
+FAILED parsing_engine/tests/test_pipeline.py::test_pipeline_failure_handling
+================== 19 failed, 36 passed, 24 warnings in 1.20s ==================

@@ -1,0 +1,7 @@
+id: "com.example.stats"
+name: "Statistics Plugin"
+version: "1.0.0"
+author: "ResearchOS"
+description: "Generates pipeline execution statistics."
+entrypoint: "stats:StatsPlugin"
+researchos_version: ">=0.1.0"

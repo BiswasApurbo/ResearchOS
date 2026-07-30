@@ -1,0 +1,135 @@
+[
+    {
+        "PDF_ID": "2401.00019",
+        "Runtime": 0.09317469596862793,
+        "EvidenceCount": 43,
+        "CandidateCount": 480,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00009",
+        "Runtime": 0.02541494369506836,
+        "EvidenceCount": 15,
+        "CandidateCount": 400,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00018",
+        "Runtime": 0.09035015106201172,
+        "EvidenceCount": 556,
+        "CandidateCount": 598,
+        "ValidationFailures": 4
+    },
+    {
+        "PDF_ID": "2401.00008",
+        "Runtime": 0.014802932739257812,
+        "EvidenceCount": 26,
+        "CandidateCount": 180,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00017",
+        "Runtime": 0.03347206115722656,
+        "EvidenceCount": 26,
+        "CandidateCount": 377,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00007",
+        "Runtime": 0.055315256118774414,
+        "EvidenceCount": 496,
+        "CandidateCount": 579,
+        "ValidationFailures": 3
+    },
+    {
+        "PDF_ID": "2401.00013",
+        "Runtime": 0.03875994682312012,
+        "EvidenceCount": 69,
+        "CandidateCount": 486,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00003",
+        "Runtime": 0.048474788665771484,
+        "EvidenceCount": 306,
+        "CandidateCount": 456,
+        "ValidationFailures": 3
+    },
+    {
+        "PDF_ID": "2401.00012",
+        "Runtime": 0.034583091735839844,
+        "EvidenceCount": 9,
+        "CandidateCount": 358,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00002",
+        "Runtime": 0.01266622543334961,
+        "EvidenceCount": 19,
+        "CandidateCount": 157,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00006",
+        "Runtime": 0.021618127822875977,
+        "EvidenceCount": 99,
+        "CandidateCount": 275,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00011",
+        "Runtime": 0.09381628036499023,
+        "EvidenceCount": 576,
+        "CandidateCount": 644,
+        "ValidationFailures": 34
+    },
+    {
+        "PDF_ID": "2401.00001",
+        "Runtime": 0.016340017318725586,
+        "EvidenceCount": 9,
+        "CandidateCount": 210,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00015",
+        "Runtime": 0.0242002010345459,
+        "EvidenceCount": 141,
+        "CandidateCount": 379,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00005",
+        "Runtime": 0.045693159103393555,
+        "EvidenceCount": 49,
+        "CandidateCount": 537,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00020",
+        "Runtime": 0.023189067840576172,
+        "EvidenceCount": 271,
+        "CandidateCount": 355,
+        "ValidationFailures": 8
+    },
+    {
+        "PDF_ID": "2401.00014",
+        "Runtime": 0.028605937957763672,
+        "EvidenceCount": 280,
+        "CandidateCount": 382,
+        "ValidationFailures": 2
+    },
+    {
+        "PDF_ID": "2401.00004",
+        "Runtime": 0.01907515525817871,
+        "EvidenceCount": 11,
+        "CandidateCount": 258,
+        "ValidationFailures": 0
+    },
+    {
+        "PDF_ID": "2401.00010",
+        "Runtime": 0.030251026153564453,
+        "EvidenceCount": 45,
+        "CandidateCount": 316,
+        "ValidationFailures": 0
+    }
+]

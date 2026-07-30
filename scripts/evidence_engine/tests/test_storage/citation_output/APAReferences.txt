@@ -1,0 +1,3 @@
+Vaswani, & Ashish, & Shazeer, & Noam, & Parmar, & Niki (2017). Attention is All You Need. NeurIPS.
+
+Devlin, & Jacob, & Chang, & Ming-Wei, & Lee, & Kenton, & Toutanova, & Kristina (2018). BERT: Pre-training of Deep Bidirectional Transformers. NAACL.

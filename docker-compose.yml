@@ -1,0 +1,232 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: researchos-postgres
+    environment:
+      POSTGRES_USER: researchos
+      POSTGRES_PASSWORD: researchos
+      POSTGRES_DB: researchos_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - researchos-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U researchos -d researchos_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: researchos-redis
+    volumes:
+      - redis_data:/data
+    networks:
+      - researchos-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:RELEASE.2023-11-20T22-40-07Z
+    container_name: researchos-minio
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: password123
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    networks:
+      - researchos-net
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  minio-init:
+    image: minio/mc:RELEASE.2023-11-20T16-30-59Z
+    container_name: researchos-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    networks:
+      - researchos-net
+    entrypoint: >
+      /bin/sh -c "
+      /usr/bin/mc alias set local http://minio:9000 admin password123 &&
+      /usr/bin/mc mb --ignore-existing local/pdfs &&
+      /usr/bin/mc mb --ignore-existing local/artifacts &&
+      /usr/bin/mc mb --ignore-existing local/reviews &&
+      /usr/bin/mc mb --ignore-existing local/logs &&
+      /usr/bin/mc mb --ignore-existing local/exports &&
+      /usr/bin/mc anonymous set public local/artifacts &&
+      echo 'Buckets created successfully.'
+      "
+
+  api:
+    build:
+      context: ./scripts
+      dockerfile: api_server/Dockerfile
+    container_name: researchos-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    volumes:
+      - logs:/app/logs
+      - researchos_storage:/app/storage
+    ports:
+      - "8000:8000"
+    networks:
+      - researchos-net
+    restart: unless-stopped
+
+  celery_worker:
+    build:
+      context: ./scripts
+      dockerfile: api_server/Dockerfile.celery
+    container_name: researchos-worker
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    volumes:
+      - logs:/app/logs
+      - researchos_storage:/app/storage
+    networks:
+      - researchos-net
+    restart: unless-stopped
+
+  nextjs:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: researchos-web
+    env_file:
+      - .env
+    networks:
+      - researchos-net
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    container_name: researchos-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+      nextjs:
+        condition: service_healthy
+    networks:
+      - researchos-net
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: researchos-prometheus
+    volumes:
+      - ./prometheus:/etc/prometheus
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+    ports:
+      - "9090:9090"
+    networks:
+      - researchos-net
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: researchos-grafana
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    ports:
+      - "3001:3000"
+    networks:
+      - researchos-net
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:latest
+    container_name: researchos-loki
+    volumes:
+      - loki_data:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - researchos-net
+    restart: unless-stopped
+
+  promtail:
+    image: grafana/promtail:latest
+    container_name: researchos-promtail
+    volumes:
+      - /var/log:/var/log
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./promtail/config.yml:/etc/promtail/config.yml
+    command: -config.file=/etc/promtail/config.yml
+    networks:
+      - researchos-net
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    container_name: researchos-alertmanager
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml
+    command:
+      - "--config.file=/etc/alertmanager/alertmanager.yml"
+    networks:
+      - researchos-net
+    restart: unless-stopped
+
+  node_exporter:
+    image: prom/node-exporter:latest
+    container_name: researchos-node-exporter
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.rootfs=/rootfs"
+      - "--path.sysfs=/host/sys"
+      - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)"
+    networks:
+      - researchos-net
+    restart: unless-stopped
+
+networks:
+  researchos-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+  researchos_storage:
+  logs:
+  prometheus_data:
+  grafana_data:
+  loki_data:

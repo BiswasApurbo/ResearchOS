@@ -1,0 +1,82 @@
+[
+    {
+        "Section": "Draft",
+        "ParagraphIndex": 1,
+        "ParagraphText": "This systematic review analyzes the state of the f...",
+        "EvidenceIDs": [],
+        "PaperIDs": [],
+        "EvidenceCount": 1,
+        "CoverageScore": 0.5,
+        "IsUnsupported": false
+    },
+    {
+        "Section": "Draft",
+        "ParagraphIndex": 8,
+        "ParagraphText": "No methodology comparisons identified....",
+        "EvidenceIDs": [],
+        "PaperIDs": [],
+        "EvidenceCount": 1,
+        "CoverageScore": 0.5,
+        "IsUnsupported": false
+    },
+    {
+        "Section": "Draft",
+        "ParagraphIndex": 10,
+        "ParagraphText": "| Dataset | Paper |\n|---|---|\n| These sets of a, b...",
+        "EvidenceIDs": [],
+        "PaperIDs": [],
+        "EvidenceCount": 1,
+        "CoverageScore": 1.0,
+        "IsUnsupported": false
+    },
+    {
+        "Section": "Draft",
+        "ParagraphIndex": 12,
+        "ParagraphText": "**Method**: High consensus around The blur paramet...",
+        "EvidenceIDs": [],
+        "PaperIDs": [],
+        "EvidenceCount": 1,
+        "CoverageScore": 1.0,
+        "IsUnsupported": false
+    },
+    {
+        "Section": "Draft",
+        "ParagraphIndex": 13,
+        "ParagraphText": "**Dataset**: High consensus around These sets of a...",
+        "EvidenceIDs": [],
+        "PaperIDs": [],
+        "EvidenceCount": 1,
+        "CoverageScore": 1.0,
+        "IsUnsupported": false
+    },
+    {
+        "Section": "Draft",
+        "ParagraphIndex": 15,
+        "ParagraphText": "- Taxonomy node 'ResearchOS Root Taxonomy' has no ...",
+        "EvidenceIDs": [],
+        "PaperIDs": [],
+        "EvidenceCount": 1,
+        "CoverageScore": 0.5,
+        "IsUnsupported": false
+    },
+    {
+        "Section": "Draft",
+        "ParagraphIndex": 17,
+        "ParagraphText": "- Needs more research...",
+        "EvidenceIDs": [],
+        "PaperIDs": [],
+        "EvidenceCount": 1,
+        "CoverageScore": 0.5,
+        "IsUnsupported": false
+    },
+    {
+        "Section": "Draft",
+        "ParagraphIndex": 19,
+        "ParagraphText": "In conclusion, this automated synthesis demonstrat...",
+        "EvidenceIDs": [],
+        "PaperIDs": [],
+        "EvidenceCount": 1,
+        "CoverageScore": 0.5,
+        "IsUnsupported": false
+    }
+]

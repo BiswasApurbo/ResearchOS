@@ -1,0 +1,33 @@
+FROM python:3.11-slim
+
+# Install system dependencies required for subprocesses and networking
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv for fast dependency management
+RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/usr/local/bin" sh
+
+WORKDIR /app/scripts
+
+# Copy the entire scripts directory
+COPY . /app/scripts/
+
+# Install the API Server dependencies (which includes Celery)
+WORKDIR /app/scripts/api_server
+RUN uv pip install --system --no-cache-dir .
+
+# Switch back to the root of the scripts directory so relative paths work
+WORKDIR /app/scripts
+
+# Create non-root user and change ownership
+RUN useradd -m -s /bin/bash appuser && chown -R appuser:appuser /app
+USER appuser
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
+    CMD celery -A researchos.api.worker.celery_app inspect ping -d celery@$HOSTNAME || exit 1
+
+# Start Celery Worker
+CMD ["celery", "-A", "researchos.api.worker.celery_app", "worker", "--loglevel=info"]

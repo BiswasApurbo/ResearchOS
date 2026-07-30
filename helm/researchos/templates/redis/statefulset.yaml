@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: researchos-redis
+  labels:
+    app: researchos
+    component: redis
+spec:
+  serviceName: "researchos-redis"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: researchos
+      component: redis
+  template:
+    metadata:
+      labels:
+        app: researchos
+        component: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports:
+            - containerPort: 6379
+          volumeMounts:
+            - name: redis-data
+              mountPath: /data
+          resources:
+{{ toYaml .Values.redis.resources | indent 12 }}
+  volumeClaimTemplates:
+    - metadata:
+        name: redis-data
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: {{ .Values.redis.storage }}

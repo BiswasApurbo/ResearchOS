@@ -1,0 +1,101 @@
+{{- if .Values.observability.enabled -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: researchos-prometheus
+  labels:
+    app: researchos
+    component: prometheus
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: researchos
+      component: prometheus
+  template:
+    metadata:
+      labels:
+        app: researchos
+        component: prometheus
+    spec:
+      containers:
+        - name: prometheus
+          image: prom/prometheus:latest
+          ports:
+            - containerPort: 9090
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: researchos-grafana
+  labels:
+    app: researchos
+    component: grafana
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: researchos
+      component: grafana
+  template:
+    metadata:
+      labels:
+        app: researchos
+        component: grafana
+    spec:
+      containers:
+        - name: grafana
+          image: grafana/grafana:latest
+          ports:
+            - containerPort: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: researchos-loki
+  labels:
+    app: researchos
+    component: loki
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: researchos
+      component: loki
+  template:
+    metadata:
+      labels:
+        app: researchos
+        component: loki
+    spec:
+      containers:
+        - name: loki
+          image: grafana/loki:latest
+          ports:
+            - containerPort: 3100
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: researchos-alertmanager
+  labels:
+    app: researchos
+    component: alertmanager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: researchos
+      component: alertmanager
+  template:
+    metadata:
+      labels:
+        app: researchos
+        component: alertmanager
+    spec:
+      containers:
+        - name: alertmanager
+          image: prom/alertmanager:latest
+          ports:
+            - containerPort: 9093
+{{- end }}

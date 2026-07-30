@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "researchos-entity-engine"
+version = "0.1.0"
+description = "Phase 27: Canonical Entity Resolution Engine for ResearchOS"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.5.2",
+    "pydantic-settings>=2.1.0",
+    "pandas>=2.1.4",
+    "pyarrow>=14.0.1",
+    "pytest>=9.1.1",
+    "editdistance>=0.8.1",
+    "tqdm>=4.66.1",
+    "researchos-core"
+]
+
+
+
+[tool.uv.sources]
+researchos-core = { workspace = true }
+[tool.setuptools.packages.find]
+where = ["src"]
+

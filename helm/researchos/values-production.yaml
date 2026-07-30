@@ -1,0 +1,69 @@
+global:
+  domain: researchos.org
+
+api:
+  replicaCount: 3
+  hpa:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: 2000m
+      memory: 2Gi
+
+web:
+  replicaCount: 3
+  hpa:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+
+worker:
+  replicaCount: 5
+  hpa:
+    enabled: true
+    minReplicas: 5
+    maxReplicas: 50
+  resources:
+    requests:
+      cpu: 2000m
+      memory: 4Gi
+    limits:
+      cpu: 4000m
+      memory: 16Gi
+
+postgres:
+  storage: 500Gi
+  resources:
+    requests:
+      cpu: 2000m
+      memory: 8Gi
+
+redis:
+  storage: 50Gi
+
+minio:
+  storage: 5Ti
+  resources:
+    requests:
+      cpu: 2000m
+      memory: 8Gi
+
+ingress:
+  hosts:
+    - host: researchos.org
+      paths:
+        - path: /
+          pathType: Prefix
+          backend: web
+        - path: /api
+          pathType: Prefix
+          backend: api
+  tls:
+    - secretName: researchos-tls-prod
+      hosts:
+        - researchos.org

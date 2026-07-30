@@ -1,0 +1,2 @@
+[1] Vaswani, Ashish, Shazeer, Noam, Parmar, Niki, "Attention is All You Need," in NeurIPS, 2017.
+[2] Devlin, Jacob, Chang, Ming-Wei, Lee, Kenton, Toutanova, Kristina, "BERT: Pre-training of Deep Bidirectional Transformers," in NAACL, 2018.

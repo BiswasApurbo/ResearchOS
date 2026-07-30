@@ -1,0 +1,30 @@
+[project]
+name = "researchos-connector-layer"
+version = "0.1.0"
+description = "ResearchOS V1 Literature Acquisition Connector Layer"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+"aiohttp>=3.11.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "python-dotenv>=1.0.0",
+    "pandas>=2.1.0",
+    "typer>=0.9.0",
+    "pyyaml>=6.0.1",
+    "researchos-core",
+]
+
+[project.scripts]
+connector = "src.cli:app"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.uv.sources]
+researchos-core = { workspace = true }

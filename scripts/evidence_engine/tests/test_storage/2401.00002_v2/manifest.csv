@@ -1,0 +1,3 @@
+ArtifactID,ArtifactType,ParserVersion,CreatedTime,Checksum,StorageLocation,Compression,ProducerStage,Dependencies,Status,StorageAdapter
+2401.00002_v2_Evidence,Evidence,2,2026-07-30T16:04:31.445844Z,a5b8a8e7f4a9772c80bb7e50425b92de261801ca29f738eca38b44d8d5fe14d5,tests/test_storage/2401.00002_v2/Evidence.parquet,snappy,ObjectConstruction,[],VERIFIED,local_fs
+2401.00002_v2_ClaimCandidate,ClaimCandidate,2,2026-07-30T16:04:31.448435Z,6cb428f7065baf7c5d089a2e94e86a3374b6dfe28c74ba5cb506ec32570e210f,tests/test_storage/2401.00002_v2/ClaimCandidate.parquet,snappy,ObjectConstruction,[],VERIFIED,local_fs

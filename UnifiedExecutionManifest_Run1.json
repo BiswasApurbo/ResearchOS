@@ -1,0 +1,119 @@
+{
+    "RunID": "43d1bc29-3646-4619-bbc6-a154a97af0aa",
+    "StartTime": "2026-07-30T15:40:12.491363Z",
+    "EndTime": "2026-07-30T15:40:40.116403Z",
+    "TotalRuntimeSeconds": 27.625093582988484,
+    "PeakMemoryMB": 33.84375,
+    "TotalStorageMB": 8.473485946655273,
+    "EngineRecords": [
+        {
+            "EngineName": "ParsingEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 4.6327619579969905,
+            "MemoryDeltaMB": 0.015625,
+            "PeakMemoryMB": 29.125,
+            "OutputPaths": [],
+            "Errors": []
+        },
+        {
+            "EngineName": "EvidenceEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 1.4555513750237878,
+            "MemoryDeltaMB": 0.015625,
+            "PeakMemoryMB": 29.1875,
+            "OutputPaths": [],
+            "Errors": []
+        },
+        {
+            "EngineName": "EntityEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 0.6843176670081448,
+            "MemoryDeltaMB": 0.0,
+            "PeakMemoryMB": 29.1875,
+            "OutputPaths": [],
+            "Errors": []
+        },
+        {
+            "EngineName": "GraphEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 1.4773057499842253,
+            "MemoryDeltaMB": 0.0,
+            "PeakMemoryMB": 29.1875,
+            "OutputPaths": [],
+            "Errors": []
+        },
+        {
+            "EngineName": "TaxonomyEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 0.7145982500223909,
+            "MemoryDeltaMB": 4.640625,
+            "PeakMemoryMB": 33.828125,
+            "OutputPaths": [],
+            "Errors": []
+        },
+        {
+            "EngineName": "ContradictionEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 0.6275090420094784,
+            "MemoryDeltaMB": 0.0,
+            "PeakMemoryMB": 33.828125,
+            "OutputPaths": [],
+            "Errors": []
+        },
+        {
+            "EngineName": "GapEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 0.6369802090048324,
+            "MemoryDeltaMB": 0.0,
+            "PeakMemoryMB": 33.828125,
+            "OutputPaths": [],
+            "Errors": []
+        },
+        {
+            "EngineName": "SynthesisEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 0.6917329170100857,
+            "MemoryDeltaMB": 0.0,
+            "PeakMemoryMB": 33.828125,
+            "OutputPaths": [],
+            "Errors": []
+        },
+        {
+            "EngineName": "CitationEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 0.5219644159951713,
+            "MemoryDeltaMB": 0.0,
+            "PeakMemoryMB": 33.828125,
+            "OutputPaths": [],
+            "Errors": []
+        },
+        {
+            "EngineName": "WritingEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 0.5834627919830382,
+            "MemoryDeltaMB": 0.0,
+            "PeakMemoryMB": 33.828125,
+            "OutputPaths": [],
+            "Errors": []
+        },
+        {
+            "EngineName": "ReviewerEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 0.5907243340043351,
+            "MemoryDeltaMB": 0.0,
+            "PeakMemoryMB": 33.84375,
+            "OutputPaths": [],
+            "Errors": []
+        },
+        {
+            "EngineName": "QueryEngine",
+            "Status": "SUCCESS",
+            "RuntimeSeconds": 15.004897707985947,
+            "MemoryDeltaMB": 0.0,
+            "PeakMemoryMB": 33.84375,
+            "OutputPaths": [],
+            "Errors": []
+        }
+    ],
+    "SystemStatus": "SUCCESS"
+}

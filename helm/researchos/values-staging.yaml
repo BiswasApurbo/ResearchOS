@@ -1,0 +1,36 @@
+global:
+  domain: staging.researchos.org
+
+api:
+  replicaCount: 2
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 4
+
+web:
+  replicaCount: 2
+  hpa:
+    enabled: true
+
+worker:
+  replicaCount: 2
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+
+ingress:
+  hosts:
+    - host: staging.researchos.org
+      paths:
+        - path: /
+          pathType: Prefix
+          backend: web
+        - path: /api
+          pathType: Prefix
+          backend: api
+  tls:
+    - secretName: researchos-tls-staging
+      hosts:
+        - staging.researchos.org

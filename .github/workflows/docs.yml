@@ -1,0 +1,59 @@
+name: Generate Documentation
+
+on:
+  push:
+    branches: [ "main" ]
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          
+      - name: Install dependencies
+        working-directory: ./scripts/api_server
+        run: |
+          pip install -e .
+          pip install pydoctor graphviz pydantic2openapi
+          
+      - name: Generate OpenAPI Spec
+        run: |
+          python -c "from researchos.api.app import app; import json; open('docs/openapi.json', 'w').write(json.dumps(app.openapi()))"
+          
+      - name: Generate Dependency Graphs
+        run: |
+          # Use pydeps or similar tool to generate graph
+          pip install pydeps
+          pydeps scripts/api_server/src/researchos/api -o docs/dependency_graph.svg
+          
+      - name: Generate API Reference
+        run: |
+          pydoctor --make-html --html-output=docs/api-reference scripts/api_server/src/researchos
+          
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'docs/'
+
+  deploy:
+    needs: build-docs
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

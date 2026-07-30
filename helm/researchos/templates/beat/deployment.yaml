@@ -1,0 +1,38 @@
+{{- if .Values.beat.enabled -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: researchos-beat
+  labels:
+    app: researchos
+    component: beat
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: researchos
+      component: beat
+  strategy:
+    type: Recreate # Avoid running multiple beat instances simultaneously
+  template:
+    metadata:
+      labels:
+        app: researchos
+        component: beat
+    spec:
+      containers:
+        - name: beat
+          image: "{{ .Values.image.registry }}/{{ .Values.image.worker.repository }}:{{ .Values.image.worker.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["celery", "-A", "researchos.api.worker.celery_app", "beat", "-l", "info"]
+          envFrom:
+            - configMapRef:
+                name: researchos-config
+            - secretRef:
+                name: researchos-secrets
+          env:
+            - name: DATABASE_URL
+              value: "postgresql+asyncpg://researchos:$(POSTGRES_PASSWORD)@researchos-postgres:5432/researchos_db"
+          resources:
+{{ toYaml .Values.beat.resources | indent 12 }}
+{{- end }}

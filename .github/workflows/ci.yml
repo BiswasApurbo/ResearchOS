@@ -1,0 +1,87 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    name: Test & Lint (${{ matrix.os }} - Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.11", "3.12"]
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+        cache: 'pip'
+
+    - name: Install uv
+      run: curl -LsSf https://astral.sh/uv/install.sh | sh
+
+    - name: Install dependencies
+      working-directory: ./scripts
+      run: |
+        uv venv
+        source .venv/bin/activate
+        uv pip install -e api_server
+        uv pip install -r dev-requirements.txt
+
+    - name: Lint with Ruff
+      working-directory: ./scripts
+      run: |
+        source .venv/bin/activate
+        ruff check .
+
+    - name: Type check with MyPy
+      working-directory: ./scripts
+      run: |
+        source .venv/bin/activate
+        mypy api_server/src/researchos
+
+    - name: Test with pytest (Coverage > 90%)
+      working-directory: ./scripts
+      run: |
+        source .venv/bin/activate
+        pytest --cov=researchos.api --cov-fail-under=90
+
+  docker:
+    name: Docker Build Validation
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Validate API Server Build
+      run: docker build -t test-api ./scripts/api_server
+      
+    - name: Validate Web Build
+      run: docker build -t test-web ./web
+
+  migration:
+    name: Alembic Migration Check
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - name: Install dependencies
+      working-directory: ./scripts/api_server
+      run: pip install -e .
+    - name: Check for unapplied migrations
+      working-directory: ./scripts/api_server
+      run: |
+        # Creates a dry-run migration to ensure schema matches models exactly
+        alembic check

@@ -1,0 +1,22 @@
+[tool.uv.workspace]
+members = [
+    "core",
+    "connector_layer",
+    "pdf_engine",
+    "parsing_engine",
+    "evidence_engine",
+    "entity_engine",
+    "graph_engine",
+    "taxonomy_engine",
+    "contradiction_engine",
+    "gap_engine",
+    "synthesis_engine",
+    "citation_engine",
+    "writing_engine",
+    "reviewer_engine",
+    "query_engine",
+    "runner",
+    "api_server",
+    "llm_engine",
+    "researchos_sdk"
+]

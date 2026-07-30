@@ -1,0 +1,32 @@
+[
+    {
+        "ArtifactID": "canonical_db_v1_CanonicalEntity",
+        "ArtifactType": "CanonicalEntity",
+        "EngineVersion": 1,
+        "CreatedTime": "2026-07-30T16:04:32.270987Z",
+        "Checksum": "f5daed480972ec29b405efd96d8ca70a8384c7a7d7914c4a1b6c5de0882c4af2",
+        "StorageLocation": "/Users/apurbobiswas/Projects/ResearchOS/scripts/evidence_engine/tests/test_storage/entities_canonical_db_v1/CanonicalEntity.parquet",
+        "Compression": "snappy",
+        "Status": "VERIFIED"
+    },
+    {
+        "ArtifactID": "canonical_db_v1_AliasLedger",
+        "ArtifactType": "AliasLedger",
+        "EngineVersion": 1,
+        "CreatedTime": "2026-07-30T16:04:32.272654Z",
+        "Checksum": "b0fb9ea94dac99e39aa9fdda09663214883fb1088dd39a5cf7466a7a0053b6ec",
+        "StorageLocation": "/Users/apurbobiswas/Projects/ResearchOS/scripts/evidence_engine/tests/test_storage/entities_canonical_db_v1/AliasLedger.parquet",
+        "Compression": "snappy",
+        "Status": "VERIFIED"
+    },
+    {
+        "ArtifactID": "canonical_db_v1_EntityReviewQueue",
+        "ArtifactType": "EntityReviewQueue",
+        "EngineVersion": 1,
+        "CreatedTime": "2026-07-30T16:04:32.273542Z",
+        "Checksum": "3d2a829373bef2717005d43c5a092f0cbef816c50699441968010fea14c12506",
+        "StorageLocation": "/Users/apurbobiswas/Projects/ResearchOS/scripts/evidence_engine/tests/test_storage/entities_canonical_db_v1/EntityReviewQueue.parquet",
+        "Compression": "snappy",
+        "Status": "VERIFIED"
+    }
+]
